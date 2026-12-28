@@ -27,6 +27,21 @@
 </head>
 <body>
   <a class="skip" href="#home">Skip to content</a>
+  <aside class="welcome-banner" id="welcomeBanner" hidden>
+    <div class="wrap welcome-inner">
+      <div>
+        <div class="kicker">WELCOME</div>
+        <h2>Welcome to the 23-Point BreachStance Readiness Standard.</h2>
+        <p>Stripe has emailed your receipt and subscription details. Start with a short check, a scam drill, or the tools and briefings.</p>
+        <div class="welcome-actions">
+          <a class="btn primary small" href="#score" data-welcome-jump>60-Second Readiness Score</a>
+          <a class="btn outline small" href="#challenge" data-welcome-jump>Spot the Scam</a>
+          <a class="btn outline small" href="/blog/" data-welcome-jump>Tools &amp; Briefings</a>
+        </div>
+      </div>
+      <button class="welcome-dismiss" type="button" data-dismiss-welcome aria-label="Dismiss welcome message">×</button>
+    </div>
+  </aside>
   <header class="header">
     <div class="nav wrap">
       <a class="brand" href="/">
@@ -238,7 +253,7 @@
           <div class="kicker">THE 23-POINT STANDARD</div>
           <h2>Make readiness routine.</h2>
         </div>
-        <p>The free tools are ready now. Join the waitlist for BreachStance: 23 weekly checks and live breach defences for households and SMBs, priced at a flat 23 in your currency — $23 USD / $23 CAD / €23 EUR per month.</p>
+        <p>The free tools are ready now. Subscribe to BreachStance: 23 weekly checks and live breach defences for households and SMBs, priced at a flat 23 in your currency — $23 USD / $23 CAD / €23 EUR per month.</p>
       </div>
       <ol class="standard-grid">
         <li>1. Name an incident lead and backup</li>
@@ -280,15 +295,15 @@
           <a class="btn outline" href="#score">Start the free check</a>
         </article>
         <article class="price-card featured">
-          <div class="price-tag">23-POINT WAITLIST</div>
+          <div class="price-tag">23-POINT STANDARD</div>
           <h3>BreachStance</h3>
           <div class="currency-switch" role="group" aria-label="Show monthly price in">
             <button type="button" class="currency-btn is-on" data-currency="USD" aria-pressed="true">USD</button>
             <button type="button" class="currency-btn" data-currency="CAD" aria-pressed="false">CAD</button>
             <button type="button" class="currency-btn" data-currency="EUR" aria-pressed="false">EUR</button>
           </div>
-          <div class="price" id="bizPrice">$23<span> USD / month</span></div>
-          <p class="multi-price" id="bizPriceAlt">Also $23 CAD · €23 EUR per month</p>
+          <div class="price" id="bizPrice" data-price-display>$23<span> USD/mo</span></div>
+          <p class="multi-price" id="bizPriceAlt" data-price-alt>Also $23 CAD · €23 EUR per month</p>
           <p>Households and SMBs. 23 weekly checks and live breach defences.</p>
           <ul>
             <li>The 23-Point BreachStance Readiness Standard</li>
@@ -296,29 +311,14 @@
             <li>Updated incident briefings, protocols, and drills</li>
             <li>Organisation-specific playbook and version history</li>
           </ul>
-          <a class="btn primary" href="#waitlist">Join the waitlist</a>
-          <p class="micro">Checkout is not open yet. No payment is collected on this site.</p>
+          <a class="btn primary" id="checkoutCta" data-checkout data-checkout-label href="https://buy.stripe.com/9B68wPcS8aa00LHcDWaR200" rel="noopener noreferrer">Subscribe — $23 USD/mo</a>
+          <p class="micro checkout-trust">Global taxes handled automatically by Stripe · Cancel anytime.</p>
         </article>
       </div>
 
-      <div class="waitlist" id="waitlist">
-        <h3>Join early access</h3>
-        <p>Leave a work email and we will confirm your place on this page. Early access is planned at a flat <strong>23</strong> in your chosen currency: <strong id="waitPriceLine">$23 USD / $23 CAD / €23 EUR per month</strong>. Because this is a private-by-default static site, your note stays in this browser unless you copy it or open your email app.</p>
-        <div class="waitlist-form">
-          <label for="waitName">Name or business <span>(optional)</span></label>
-          <input id="waitName" name="waitName" type="text" maxlength="80" autocomplete="organization">
-          <label for="waitEmail">Work email</label>
-          <input id="waitEmail" name="waitEmail" type="email" maxlength="120" autocomplete="email" required>
-          <button class="btn primary" type="button" id="waitSubmit">Save my early-access request</button>
-        </div>
-        <div class="waitlist-confirm" id="waitConfirm" hidden>
-          <strong>You're on the early-access list in this browser.</strong>
-          <p id="waitConfirmText"></p>
-          <div class="share-row">
-            <button class="btn outline small" type="button" id="waitCopy">Copy request</button>
-            <a class="btn outline small" id="waitMail" href="mailto:?subject=BreachStance%20early%20access">Open email app</a>
-          </div>
-        </div>
+      <div class="checkout-note" id="checkout">
+        <h3>Checkout stays on Stripe.</h3>
+        <p>Choose USD, CAD, or EUR above, then subscribe on Stripe’s hosted checkout. Promotion codes are accepted. Stripe, as merchant of record, collects and remits applicable taxes. After payment you return here, and Stripe emails the receipt. You can cancel the subscription at any time. This site still does not collect card numbers or incident evidence.</p>
       </div>
 
       <div class="resource-strip">
@@ -366,6 +366,8 @@
   <div class="print-certificate" id="printCertificate" hidden></div>
 
   <script src="/affiliate-config.js"></script>
+  <script src="/checkout-config.js"></script>
+  <script src="/checkout.js"></script>
   <script src="/site.js"></script>
   <script src="/incidents.js"></script>
   <script src="/app.js"></script>
