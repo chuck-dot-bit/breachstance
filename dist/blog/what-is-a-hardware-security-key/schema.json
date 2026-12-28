@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "What Is a Hardware Security Key? Why FIDO2 and Passkeys Stop Phishing Cold",
+      "description": "What a hardware security key is, how FIDO2 and passkeys resist phishing, and what Google and CISA have published about phishing-resistant authentication.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "url": "https://breachstance.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://breachstance.com/icon.svg"
+        }
+      },
+      "mainEntityOfPage": "https://breachstance.com/blog/what-is-a-hardware-security-key/",
+      "image": "https://breachstance.com/og.png",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I still need a password if I have a security key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often yes, unless the service supports passwordless passkeys. The key’s job is to stop a stolen or phished password from being enough."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I lose the key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Register a spare key or another recovery method before you need it. Store backup codes offline. A lost-only-key lockout is the failure mode to plan for."
+          }
+        }
+      ]
+    }
+  ]
+}

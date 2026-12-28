@@ -1,0 +1,14 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "BreachStance",
+  "url": "https://breachstance.com/",
+  "description": "The 23-Point BreachStance Readiness Standard: $23/month for 23 weekly checks and live breach defences for households and SMBs.",
+  "inLanguage": "en-CA",
+  "publisher": {
+    "@type": "Organization",
+    "name": "BreachStance",
+    "url": "https://breachstance.com/",
+    "logo": "https://breachstance.com/icon.svg"
+  }
+}

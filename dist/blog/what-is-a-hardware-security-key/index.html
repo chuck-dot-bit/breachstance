@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="What a hardware security key is, how FIDO2 and passkeys resist phishing, and what Google and CISA have published about phishing-resistant authentication.">
+  <title>What Is a Hardware Security Key? FIDO2 and Passkeys | BreachStance</title>
+  <link rel="canonical" href="https://breachstance.com/blog/what-is-a-hardware-security-key/">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BreachStance">
+  <meta property="og:title" content="What Is a Hardware Security Key? FIDO2 and Passkeys | BreachStance">
+  <meta property="og:description" content="What a hardware security key is, how FIDO2 and passkeys resist phishing, and what Google and CISA have published about phishing-resistant authentication.">
+  <meta property="og:url" content="https://breachstance.com/blog/what-is-a-hardware-security-key/">
+  <meta property="og:image" content="https://breachstance.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BreachStance — Be ready before the breach.">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is a Hardware Security Key? FIDO2 and Passkeys | BreachStance">
+  <meta name="twitter:description" content="What a hardware security key is, how FIDO2 and passkeys resist phishing, and what Google and CISA have published about phishing-resistant authentication.">
+  <meta name="twitter:image" content="https://breachstance.com/og.png">
+  <script type="application/ld+json" src="/blog/what-is-a-hardware-security-key/schema.json"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="header">
+    <div class="nav wrap">
+      <a class="brand" href="/">
+        <span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f2442"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7C20.9 50.1 12.5 42.4 12.5 31.3V16.2L32 8.5Z" fill="#1e40af"/><path d="M32 8.5 12.5 16.2v15.1c0 11.1 8.4 18.8 19.5 22.7V8.5Z" fill="#1d4ed8"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7V8.5Z" fill="#2563eb"/><path d="M32 14.6 44.8 19.6v10.6c0 7.1-5.4 12.2-12.8 14.8-7.4-2.6-12.8-7.7-12.8-14.8V19.6L32 14.6Z" fill="#ffffff"/><path d="M32 19.2v20.4" stroke="#0f2442" stroke-width="2.4"/><path d="M22.4 28.8h19.2" stroke="#1d4ed8" stroke-width="2.4"/><path d="M32 25.6 35.4 28.8 32 32 28.6 28.8Z" fill="#1d4ed8"/></svg></span>Breach<span>Stance</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#tracker">Incidents</a>
+        <a href="/blog/">Briefings</a>
+        <a href="/shop/">Tools Shop</a>
+        <a href="/#score">Readiness Score</a>
+        <a class="nav-join" href="/#pricing">Join — $23/mo</a>
+      </nav>
+      <a class="btn urgent small" href="/#workspace">I think I've been attacked</a>
+    </div>
+  </header>
+  <main id="content" class="inner-main article-shell">
+    <article class="wrap article-wrap">
+      <div class="article-meta">
+        <span class="tag">What is & stats</span>
+        <span>4 min read</span>
+        <span>28 December 2026</span>
+      </div>
+      <h1>What Is a Hardware Security Key? Why FIDO2 and Passkeys Stop Phishing Cold</h1>
+      <p class="disclosure"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      <aside class="takeaway">
+        <div class="confidential-watermark" aria-hidden="true"><span>CONFIDENTIAL · BRIEFING</span></div>
+        <div class="kicker">KEY TAKEAWAY</div>
+        <p>Google reported no confirmed employee account takeovers from password phishing after requiring security keys. CISA calls FIDO/WebAuthn the gold standard for phishing-resistant MFA.</p>
+        <div class="share-row">
+          <a class="btn outline small" href="https://twitter.com/intent/tweet?text=Hardware%20security%20keys%20stop%20phishing%20because%20the%20key%20checks%20the%20real%20site.%20BreachStance%20guide.&url=https%3A//breachstance.com/blog/what-is-a-hardware-security-key/" target="_blank" rel="noopener noreferrer">Share on X</a>
+          <a class="btn outline small" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//breachstance.com/blog/what-is-a-hardware-security-key/" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+        </div>
+      </aside>
+      
+      <p>A hardware security key is a small device you plug in or tap to prove you are present at sign-in. Modern keys use FIDO standards, including FIDO2 and the related WebAuthn browser API. Instead of typing a code that a fake site can steal, the key performs a cryptographic check that is bound to the real website. A look-alike phishing page does not get a reusable secret.</p>
+      <h2>Why this stops phishing</h2>
+      <p>CISA’s phishing-resistant MFA fact sheet says FIDO/WebAuthn is the only widely available phishing-resistant authentication, and that it resists phishing, push bombing, SS7, and SIM-swap attacks. CISA’s public guidance puts it plainly: give people security keys for important access, because many victim organisations adopt keys only after an MFA-bypass incident.</p>
+      <p>Google’s Cloud blog reported that, after the company began requiring security keys as a second factor for employees, it had no reported or confirmed account takeovers due to password phishing. A later Google post said deploying security keys for staff “neutralized password phishing.” Those statements describe Google’s own workforce programme. They are not a promise that a household key blocks every kind of fraud, such as a fake invoice or a cloned voice asking for a wire.</p>
+      <h2>Keys, passkeys, and authenticator apps</h2>
+      <ul>
+        <li><strong>Hardware key:</strong> a separate device, such as a YubiKey 5C NFC or YubiKey 5 NFC. Useful for admins, finance staff, and anyone at higher risk.</li>
+        <li><strong>Passkey:</strong> a FIDO credential stored on a phone, laptop, or password manager. Often easier for everyday accounts.</li>
+        <li><strong>Authenticator app:</strong> better than SMS, still phishable if a fake site asks for the current code.</li>
+        <li><strong>SMS code:</strong> better than a password alone, weakest of the common second factors against SIM swap and phishing.</li>
+      </ul>
+      <h2>How to start without locking yourself out</h2>
+      <ol>
+        <li>Turn on MFA for email first. Email resets everything else.</li>
+        <li>Buy two keys if the account protects money or admin rights. Register both.</li>
+        <li>Store backup codes offline.</li>
+        <li>Keep the spare key somewhere other than the laptop bag.</li>
+        <li>Use a password manager so the password beside the key is unique.</li>
+      </ol>
+      <h2>Where keys fit in the 23-Point Standard</h2>
+      <p>A key does not replace backups, payment callbacks, or a carrier PIN. It does close one of the most common identity holes: a stolen or phished password. Pair keys with unique passwords, offline recovery, and a weekly check that admin accounts still require the stronger factor.</p>
+      <p>For broader advisory context, SamChuck Risk publishes a <a href="https://samchuckrisk.com/cybersecurity" target="_blank" rel="noopener noreferrer">cybersecurity guide</a> that sits alongside these hands-on tools.</p>
+
+      <aside class="gear-block">
+        <h2>Gear That Stops This</h2>
+        <p>These are practical tools related to this briefing. Amazon buttons open the US store. We do not list Amazon prices here.</p>
+        <div class="gear-list"><a href="/shop/#yubikey-5c-nfc"><span>YubiKey 5C NFC</span><span>View in shop</span></a><a href="https://www.amazon.com/s?k=YubiKey%205C%20NFC&tag=breachstance-20" data-amazon="YubiKey 5C NFC" rel="sponsored noopener noreferrer" target="_blank"><span>Check current price on Amazon: YubiKey 5C NFC</span><span>Amazon US</span></a><a href="/shop/#yubikey-5-nfc"><span>YubiKey 5 NFC</span><span>View in shop</span></a><a href="https://www.amazon.com/s?k=YubiKey%205%20NFC&tag=breachstance-20" data-amazon="YubiKey 5 NFC" rel="sponsored noopener noreferrer" target="_blank"><span>Check current price on Amazon: YubiKey 5 NFC</span><span>Amazon US</span></a><a href="/shop/#1password"><span>1Password</span><span>View in shop</span></a><a href="https://1password.com/?utm_source=REPLACE_WITH_1PASSWORD_AFFILIATE_ID" data-partner="onePassword" rel="sponsored noopener noreferrer" target="_blank"><span>See current plans: 1Password</span><span>Partner</span></a></div>
+        <p class="disclosure"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      </aside>
+      <aside class="cta-band">
+        <h2>Turn this briefing into a weekly habit.</h2>
+        <p>Take the free 60-second readiness score, then join the 23-Point BreachStance Readiness Standard at a flat $23 USD / $23 CAD / €23 EUR per month.</p>
+        <div class="share-row">
+          <a class="btn primary" href="/#score">Take the 60-second score</a>
+          <a class="btn outline" href="/#pricing">Join — $23/mo</a>
+        </div>
+      </aside>
+      <section class="faq-block"><h2>Questions people ask</h2><details><summary>Do I still need a password if I have a security key?</summary><p>Often yes, unless the service supports passwordless passkeys. The key’s job is to stop a stolen or phished password from being enough.</p></details><details><summary>What if I lose the key?</summary><p>Register a spare key or another recovery method before you need it. Store backup codes offline. A lost-only-key lockout is the failure mode to plan for.</p></details></section>
+      <section class="sources-block"><h2>Sources</h2><ul><li><a href="https://cloud.google.com/blog/products/identity-security/titan-security-keys-now-available-on-the-google-store" target="_blank" rel="noopener noreferrer">Google Cloud Blog: Titan Security Keys</a></li><li><a href="https://blog.google/innovation-and-ai/technology/safety-security/the-past-present-and-future-of-authentication/" target="_blank" rel="noopener noreferrer">Google: The past, present and future of authentication</a></li><li><a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" target="_blank" rel="noopener noreferrer">CISA: Implementing Phishing-Resistant MFA</a></li><li><a href="https://www.cisa.gov/news-events/news/phishing-resistant-mfa-key-peace-mind" target="_blank" rel="noopener noreferrer">CISA: Phishing-resistant MFA is key to peace of mind</a></li><li><a href="https://www.cisa.gov/MFA" target="_blank" rel="noopener noreferrer">CISA: More than a Password</a></li></ul><p class="disclaimer">Figures are taken from the cited public reports. Complaint totals reflect what victims reported, not every incident that occurred.</p></section>
+      <p class="disclosure" style="margin-top:28px"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7C20.9 50.1 12.5 42.4 12.5 31.3V16.2L32 8.5Z" fill="#1e40af"/><path d="M32 8.5 12.5 16.2v15.1c0 11.1 8.4 18.8 19.5 22.7V8.5Z" fill="#ffffff"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7V8.5Z" fill="#dbe7fb"/><path d="M32 14.6 44.8 19.6v10.6c0 7.1-5.4 12.2-12.8 14.8-7.4-2.6-12.8-7.7-12.8-14.8V19.6L32 14.6Z" fill="#0f2442"/><path d="M32 19.2v20.4" stroke="#ffffff" stroke-width="2.4"/><path d="M22.4 28.8h19.2" stroke="#93c5fd" stroke-width="2.4"/><path d="M32 25.6 35.4 28.8 32 32 28.6 28.8Z" fill="#93c5fd"/></svg></span>Breach<span>Stance</span></a>
+      <p>Be ready before the breach.</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#tracker">Incidents</a>
+        <a href="/blog/">Briefings</a>
+        <a href="/shop/">Tools Shop</a>
+        <a href="/#score">Readiness Score</a>
+        <a href="https://samchuckrisk.com" target="_blank" rel="noopener noreferrer">SamChuck Risk</a>
+      </div>
+      <p class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      <span>Hands-on readiness tools · 23-Point Readiness Standard</span>
+    </div>
+  </footer>
+  <script src="/affiliate-config.js"></script>
+  <script src="/site.js"></script>
+</body>
+</html>

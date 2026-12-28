@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="2FA versus MFA in plain English, with Microsoft, Verizon, and CISA figures on adoption, stolen credentials, and why SMS codes are a weak second factor.">
+  <title>2FA vs MFA Adoption Stats: Why SMS Codes Are Not Enough | BreachStance</title>
+  <link rel="canonical" href="https://breachstance.com/blog/2fa-vs-mfa-adoption-stats/">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BreachStance">
+  <meta property="og:title" content="2FA vs MFA Adoption Stats: Why SMS Codes Are Not Enough | BreachStance">
+  <meta property="og:description" content="2FA versus MFA in plain English, with Microsoft, Verizon, and CISA figures on adoption, stolen credentials, and why SMS codes are a weak second factor.">
+  <meta property="og:url" content="https://breachstance.com/blog/2fa-vs-mfa-adoption-stats/">
+  <meta property="og:image" content="https://breachstance.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BreachStance — Be ready before the breach.">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2FA vs MFA Adoption Stats: Why SMS Codes Are Not Enough | BreachStance">
+  <meta name="twitter:description" content="2FA versus MFA in plain English, with Microsoft, Verizon, and CISA figures on adoption, stolen credentials, and why SMS codes are a weak second factor.">
+  <meta name="twitter:image" content="https://breachstance.com/og.png">
+  <script type="application/ld+json" src="/blog/2fa-vs-mfa-adoption-stats/schema.json"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="header">
+    <div class="nav wrap">
+      <a class="brand" href="/">
+        <span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f2442"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7C20.9 50.1 12.5 42.4 12.5 31.3V16.2L32 8.5Z" fill="#1e40af"/><path d="M32 8.5 12.5 16.2v15.1c0 11.1 8.4 18.8 19.5 22.7V8.5Z" fill="#1d4ed8"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7V8.5Z" fill="#2563eb"/><path d="M32 14.6 44.8 19.6v10.6c0 7.1-5.4 12.2-12.8 14.8-7.4-2.6-12.8-7.7-12.8-14.8V19.6L32 14.6Z" fill="#ffffff"/><path d="M32 19.2v20.4" stroke="#0f2442" stroke-width="2.4"/><path d="M22.4 28.8h19.2" stroke="#1d4ed8" stroke-width="2.4"/><path d="M32 25.6 35.4 28.8 32 32 28.6 28.8Z" fill="#1d4ed8"/></svg></span>Breach<span>Stance</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#tracker">Incidents</a>
+        <a href="/blog/">Briefings</a>
+        <a href="/shop/">Tools Shop</a>
+        <a href="/#score">Readiness Score</a>
+        <a class="nav-join" href="/#pricing">Join — $23/mo</a>
+      </nav>
+      <a class="btn urgent small" href="/#workspace">I think I've been attacked</a>
+    </div>
+  </header>
+  <main id="content" class="inner-main article-shell">
+    <article class="wrap article-wrap">
+      <div class="article-meta">
+        <span class="tag">What is & stats</span>
+        <span>4 min read</span>
+        <span>28 December 2026</span>
+      </div>
+      <h1>2FA vs. MFA: How Many People Actually Use It — and Why SMS Codes Are No Longer Enough</h1>
+      <p class="disclosure"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      <aside class="takeaway">
+        <div class="confidential-watermark" aria-hidden="true"><span>CONFIDENTIAL · BRIEFING</span></div>
+        <div class="kicker">KEY TAKEAWAY</div>
+        <p>Microsoft’s 2024 Digital Defense Report said MFA adoption among its enterprise customers reached 41%. CISA still ranks SMS and other phishable factors below FIDO security keys.</p>
+        <div class="share-row">
+          <a class="btn outline small" href="https://twitter.com/intent/tweet?text=MFA%20works%2C%20but%20adoption%20is%20incomplete%20and%20SMS%20codes%20can%20be%20phished%20or%20SIM-swapped.%20BreachStance%20guide.&url=https%3A//breachstance.com/blog/2fa-vs-mfa-adoption-stats/" target="_blank" rel="noopener noreferrer">Share on X</a>
+          <a class="btn outline small" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//breachstance.com/blog/2fa-vs-mfa-adoption-stats/" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+        </div>
+      </aside>
+      
+      <p>Two-factor authentication (2FA) means you prove who you are with two different factors, such as a password plus a code. Multifactor authentication (MFA) is the broader term: two or more factors. Product screens often use the words interchangeably. The practical question is not the label. It is whether the second factor can be phished, intercepted, or SIM-swapped.</p>
+      <h2>How many organisations actually use it?</h2>
+      <p>Microsoft’s Digital Defense Report 2024 reported that MFA adoption among Microsoft enterprise customers reached 41% of Entra ID monthly active users signing in with MFA, up from 37% in 2022, 25% in 2020, and 0.7% in 2014. That is Microsoft’s enterprise customer base, not a census of every household or small business. It still shows a large remaining gap: most of those enterprise users were not signing in with MFA in that measurement.</p>
+      <p>The same 2024 report said modern MFA techniques reduce the risk of identity compromise by 99.2%. Microsoft’s 2019 security blog put the earlier, widely cited figure at over 99.9% of account compromise attacks blocked by MFA. Use the figure that matches the report you cite. Either way, the direction is the same: a password alone is a weak control.</p>
+      <h2>Why credentials still dominate</h2>
+      <p>Verizon’s 2024 Data Breach Investigations Report analysed 30,458 incidents, of which 10,626 were confirmed data breaches. Over the past 10 years, the use of stolen credentials appeared in 31% of breaches in that dataset. In the 2024 report’s “ways in” view of non-error, non-misuse breaches, credentials were the largest share, at about 38%. MFA exists because stolen or guessed passwords remain useful to criminals.</p>
+      <h2>Why SMS codes are no longer enough</h2>
+      <p>CISA’s phishing-resistant MFA fact sheet explains that some MFA methods are vulnerable to phishing, push bombing, SS7 abuse, or SIM swap. A texted code can be read by someone who hijacked the number, or typed into a fake login page by the victim. Push prompts can be approved in fatigue. CISA ranks FIDO/WebAuthn — including hardware security keys and platform passkeys — as the gold standard, and says SIM-swap attacks are not applicable to that phishing-resistant class.</p>
+      <p>Microsoft’s 2023 hygiene guidance likewise tells organisations to require phishing-resistant MFA and points to FIDO2 security keys as a lower-friction option.</p>
+      <h2>A sensible order of work</h2>
+      <ol>
+        <li>Turn on any MFA for email, banking, payroll, and admin accounts if it is currently off.</li>
+        <li>Prefer an authenticator app or passkey over SMS where the service allows it.</li>
+        <li>Put hardware keys on the accounts that can move money or reset everyone else.</li>
+        <li>Store backup codes offline. A second factor you cannot recover is a lockout waiting to happen.</li>
+        <li>Stop sharing one SMS number as the recovery path for the whole organisation.</li>
+      </ol>
+      <p>If you remember one line: SMS 2FA is better than a password alone, and a phishing-resistant key or passkey is better than SMS.</p>
+
+      <aside class="gear-block">
+        <h2>Gear That Stops This</h2>
+        <p>These are practical tools related to this briefing. Amazon buttons open the US store. We do not list Amazon prices here.</p>
+        <div class="gear-list"><a href="/shop/#yubikey-5c-nfc"><span>YubiKey 5C NFC</span><span>View in shop</span></a><a href="https://www.amazon.com/s?k=YubiKey%205C%20NFC&tag=breachstance-20" data-amazon="YubiKey 5C NFC" rel="sponsored noopener noreferrer" target="_blank"><span>Check current price on Amazon: YubiKey 5C NFC</span><span>Amazon US</span></a><a href="/shop/#yubikey-5-nfc"><span>YubiKey 5 NFC</span><span>View in shop</span></a><a href="https://www.amazon.com/s?k=YubiKey%205%20NFC&tag=breachstance-20" data-amazon="YubiKey 5 NFC" rel="sponsored noopener noreferrer" target="_blank"><span>Check current price on Amazon: YubiKey 5 NFC</span><span>Amazon US</span></a><a href="/shop/#1password"><span>1Password</span><span>View in shop</span></a><a href="https://1password.com/?utm_source=REPLACE_WITH_1PASSWORD_AFFILIATE_ID" data-partner="onePassword" rel="sponsored noopener noreferrer" target="_blank"><span>See current plans: 1Password</span><span>Partner</span></a></div>
+        <p class="disclosure"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      </aside>
+      <aside class="cta-band">
+        <h2>Turn this briefing into a weekly habit.</h2>
+        <p>Take the free 60-second readiness score, then join the 23-Point BreachStance Readiness Standard at a flat $23 USD / $23 CAD / €23 EUR per month.</p>
+        <div class="share-row">
+          <a class="btn primary" href="/#score">Take the 60-second score</a>
+          <a class="btn outline" href="/#pricing">Join — $23/mo</a>
+        </div>
+      </aside>
+      <section class="faq-block"><h2>Questions people ask</h2><details><summary>Is 2FA the same as MFA?</summary><p>Two-factor authentication is a subset of multifactor authentication. 2FA uses exactly two factors. MFA means two or more. In everyday product screens the words are often mixed.</p></details><details><summary>Is SMS 2FA better than a password alone?</summary><p>Yes. CISA says any form of MFA is better than no MFA. SMS is still vulnerable to phishing and SIM swap, so use a stronger factor where the account allows it.</p></details></section>
+      <section class="sources-block"><h2>Sources</h2><ul><li><a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Microsoft%20Digital%20Defense%20Report%202024%20(1).pdf" target="_blank" rel="noopener noreferrer">Microsoft Digital Defense Report 2024</a></li><li><a href="https://www.microsoft.com/en-us/security/blog/2019/08/20/one-simple-action-you-can-take-to-prevent-99-9-percent-of-account-attacks/" target="_blank" rel="noopener noreferrer">Microsoft: prevent 99.9 percent of account attacks</a></li><li><a href="https://www.verizon.com/business/resources/reports/dbir/2024-dbir-data-breach-investigations-report.pdf" target="_blank" rel="noopener noreferrer">Verizon 2024 DBIR</a></li><li><a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" target="_blank" rel="noopener noreferrer">CISA: Implementing Phishing-Resistant MFA</a></li><li><a href="https://www.cisa.gov/MFA" target="_blank" rel="noopener noreferrer">CISA: More than a Password</a></li></ul><p class="disclaimer">Figures are taken from the cited public reports. Complaint totals reflect what victims reported, not every incident that occurred.</p></section>
+      <p class="disclosure" style="margin-top:28px"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7C20.9 50.1 12.5 42.4 12.5 31.3V16.2L32 8.5Z" fill="#1e40af"/><path d="M32 8.5 12.5 16.2v15.1c0 11.1 8.4 18.8 19.5 22.7V8.5Z" fill="#ffffff"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7V8.5Z" fill="#dbe7fb"/><path d="M32 14.6 44.8 19.6v10.6c0 7.1-5.4 12.2-12.8 14.8-7.4-2.6-12.8-7.7-12.8-14.8V19.6L32 14.6Z" fill="#0f2442"/><path d="M32 19.2v20.4" stroke="#ffffff" stroke-width="2.4"/><path d="M22.4 28.8h19.2" stroke="#93c5fd" stroke-width="2.4"/><path d="M32 25.6 35.4 28.8 32 32 28.6 28.8Z" fill="#93c5fd"/></svg></span>Breach<span>Stance</span></a>
+      <p>Be ready before the breach.</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#tracker">Incidents</a>
+        <a href="/blog/">Briefings</a>
+        <a href="/shop/">Tools Shop</a>
+        <a href="/#score">Readiness Score</a>
+        <a href="https://samchuckrisk.com" target="_blank" rel="noopener noreferrer">SamChuck Risk</a>
+      </div>
+      <p class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      <span>Hands-on readiness tools · 23-Point Readiness Standard</span>
+    </div>
+  </footer>
+  <script src="/affiliate-config.js"></script>
+  <script src="/site.js"></script>
+</body>
+</html>

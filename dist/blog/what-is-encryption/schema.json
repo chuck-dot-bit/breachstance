@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "What Is Encryption? A Plain-English Guide to End-to-End, At-Rest, and In-Transit Protection",
+      "description": "A plain-English guide to encryption: NIST’s definition, plus what end-to-end, at-rest, and in-transit protection mean for households and small organisations.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "url": "https://breachstance.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://breachstance.com/icon.svg"
+        }
+      },
+      "mainEntityOfPage": "https://breachstance.com/blog/what-is-encryption/",
+      "image": "https://breachstance.com/og.png",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does HTTPS mean a website is trustworthy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HTTPS means the connection is encrypted in transit. It does not prove the site is honest. Check the domain, and do not enter passwords on a look-alike page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a password-protected zip file the same as hardware encryption?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A hardware-encrypted drive is built to keep data unreadable without the key or PIN. A simple archive password is weaker and easier to mishandle."
+          }
+        }
+      ]
+    }
+  ]
+}

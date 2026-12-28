@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "2FA vs. MFA: How Many People Actually Use It — and Why SMS Codes Are No Longer Enough",
+      "description": "2FA versus MFA in plain English, with Microsoft, Verizon, and CISA figures on adoption, stolen credentials, and why SMS codes are a weak second factor.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "url": "https://breachstance.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://breachstance.com/icon.svg"
+        }
+      },
+      "mainEntityOfPage": "https://breachstance.com/blog/2fa-vs-mfa-adoption-stats/",
+      "image": "https://breachstance.com/og.png",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is 2FA the same as MFA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two-factor authentication is a subset of multifactor authentication. 2FA uses exactly two factors. MFA means two or more. In everyday product screens the words are often mixed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is SMS 2FA better than a password alone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CISA says any form of MFA is better than no MFA. SMS is still vulnerable to phishing and SIM swap, so use a stronger factor where the account allows it."
+          }
+        }
+      ]
+    }
+  ]
+}

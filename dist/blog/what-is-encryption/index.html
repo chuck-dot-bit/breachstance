@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A plain-English guide to encryption: NIST’s definition, plus what end-to-end, at-rest, and in-transit protection mean for households and small organisations.">
+  <title>What Is Encryption? End-to-End, At-Rest, and In-Transit | BreachStance</title>
+  <link rel="canonical" href="https://breachstance.com/blog/what-is-encryption/">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BreachStance">
+  <meta property="og:title" content="What Is Encryption? End-to-End, At-Rest, and In-Transit | BreachStance">
+  <meta property="og:description" content="A plain-English guide to encryption: NIST’s definition, plus what end-to-end, at-rest, and in-transit protection mean for households and small organisations.">
+  <meta property="og:url" content="https://breachstance.com/blog/what-is-encryption/">
+  <meta property="og:image" content="https://breachstance.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BreachStance — Be ready before the breach.">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is Encryption? End-to-End, At-Rest, and In-Transit | BreachStance">
+  <meta name="twitter:description" content="A plain-English guide to encryption: NIST’s definition, plus what end-to-end, at-rest, and in-transit protection mean for households and small organisations.">
+  <meta name="twitter:image" content="https://breachstance.com/og.png">
+  <script type="application/ld+json" src="/blog/what-is-encryption/schema.json"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="header">
+    <div class="nav wrap">
+      <a class="brand" href="/">
+        <span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f2442"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7C20.9 50.1 12.5 42.4 12.5 31.3V16.2L32 8.5Z" fill="#1e40af"/><path d="M32 8.5 12.5 16.2v15.1c0 11.1 8.4 18.8 19.5 22.7V8.5Z" fill="#1d4ed8"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7V8.5Z" fill="#2563eb"/><path d="M32 14.6 44.8 19.6v10.6c0 7.1-5.4 12.2-12.8 14.8-7.4-2.6-12.8-7.7-12.8-14.8V19.6L32 14.6Z" fill="#ffffff"/><path d="M32 19.2v20.4" stroke="#0f2442" stroke-width="2.4"/><path d="M22.4 28.8h19.2" stroke="#1d4ed8" stroke-width="2.4"/><path d="M32 25.6 35.4 28.8 32 32 28.6 28.8Z" fill="#1d4ed8"/></svg></span>Breach<span>Stance</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#tracker">Incidents</a>
+        <a href="/blog/">Briefings</a>
+        <a href="/shop/">Tools Shop</a>
+        <a href="/#score">Readiness Score</a>
+        <a class="nav-join" href="/#pricing">Join — $23/mo</a>
+      </nav>
+      <a class="btn urgent small" href="/#workspace">I think I've been attacked</a>
+    </div>
+  </header>
+  <main id="content" class="inner-main article-shell">
+    <article class="wrap article-wrap">
+      <div class="article-meta">
+        <span class="tag">What is & stats</span>
+        <span>4 min read</span>
+        <span>28 December 2026</span>
+      </div>
+      <h1>What Is Encryption? A Plain-English Guide to End-to-End, At-Rest, and In-Transit Protection</h1>
+      <p class="disclosure"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      <aside class="takeaway">
+        <div class="confidential-watermark" aria-hidden="true"><span>CONFIDENTIAL · BRIEFING</span></div>
+        <div class="kicker">KEY TAKEAWAY</div>
+        <p>NIST defines encryption as transforming plaintext into ciphertext so the original meaning is concealed. Encryption protects data; it does not replace backups, MFA, or honest staff.</p>
+        <div class="share-row">
+          <a class="btn outline small" href="https://twitter.com/intent/tweet?text=Encryption%20in%20plain%20English%3A%20end-to-end%2C%20at%20rest%2C%20and%20in%20transit.%20BreachStance%20guide.&url=https%3A//breachstance.com/blog/what-is-encryption/" target="_blank" rel="noopener noreferrer">Share on X</a>
+          <a class="btn outline small" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//breachstance.com/blog/what-is-encryption/" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+        </div>
+      </aside>
+      
+      <p>Encryption is easier to use than it is to explain, which is why people either ignore it or treat it as magic. NIST’s glossary gives a precise definition: encryption is the cryptographic transformation of data, called plaintext, into a form called ciphertext that conceals the data’s original meaning. If the process is reversible, decryption restores the data. The missing piece in everyday life is the key: whoever holds the right key can read the data; everyone else should see noise.</p>
+      <h2>Three places encryption shows up</h2>
+      <h3>In transit</h3>
+      <p>In-transit encryption protects data while it moves. The padlock and HTTPS on a website are the everyday example. A VPN is another: it wraps traffic between your device and the VPN service. In-transit encryption does not automatically protect a file after it arrives, and it does not stop you from typing a password into a fake site that also uses HTTPS.</p>
+      <h3>At rest</h3>
+      <p>At-rest encryption protects data while it sits on a laptop, phone, backup disk, or USB drive. Full-disk encryption on a modern laptop is the baseline. A hardware-encrypted USB drive adds a second copy of that idea for files you carry or store offline, such as recovery codes and an emergency contact sheet.</p>
+      <h3>End-to-end</h3>
+      <p>End-to-end encryption means the service that carries the message is not supposed to hold the keys that unlock the content. The sender and the intended recipient do. That is different from a service that encrypts a connection to its own servers and can still read the message once it arrives. Read the product’s documentation before you assume a chat, email, or backup tool is end-to-end.</p>
+      <h2>What encryption does not do</h2>
+      <ul>
+        <li>It does not stop a criminal who already has your unlocked laptop.</li>
+        <li>It does not replace unique passwords or multifactor authentication.</li>
+        <li>It does not make a phishing page safe.</li>
+        <li>It does not replace tested backups. Encrypted files can still be deleted or held for ransom.</li>
+      </ul>
+      <h2>A household and small-office starter set</h2>
+      <ol>
+        <li>Turn on device encryption for phones and laptops, and use a real screen lock.</li>
+        <li>Keep recovery codes offline, preferably on paper or a hardware-encrypted drive, not in the same inbox the codes protect.</li>
+        <li>Use HTTPS sites and avoid entering credentials on unexpected links.</li>
+        <li>If you move sensitive files, prefer an encrypted drive over an unlocked USB stick.</li>
+        <li>Treat encryption keys and recovery codes as secrets. A password manager can store many of them; the manager itself needs a strong passphrase and MFA.</li>
+      </ol>
+      <p>CISA’s password guidance sits beside this topic for a reason: encryption fails in practice when the key is a reused password or a code sent to a hijacked phone. Pair encryption with the 23-Point Readiness Standard rather than treating it as a single product purchase.</p>
+
+      <aside class="gear-block">
+        <h2>Gear That Stops This</h2>
+        <p>These are practical tools related to this briefing. Amazon buttons open the US store. We do not list Amazon prices here.</p>
+        <div class="gear-list"><a href="/shop/#ironkey"><span>Hardware-encrypted USB drive</span><span>View in shop</span></a><a href="https://www.amazon.com/s?k=Kingston%20IronKey%20encrypted%20USB&tag=breachstance-20" data-amazon="Kingston IronKey encrypted USB" rel="sponsored noopener noreferrer" target="_blank"><span>Check current price on Amazon: Hardware-encrypted USB drive</span><span>Amazon US</span></a><a href="/shop/#proton-vpn"><span>Proton VPN</span><span>View in shop</span></a><a href="https://protonvpn.com/?ref=REPLACE_WITH_PROTON_AFFILIATE_ID" data-partner="protonVpn" rel="sponsored noopener noreferrer" target="_blank"><span>See current plans: Proton VPN</span><span>Partner</span></a><a href="/shop/#nextdns"><span>NextDNS</span><span>View in shop</span></a><a href="https://nextdns.io/?from=REPLACE_WITH_NEXTDNS_AFFILIATE_ID" data-partner="nextdns" rel="sponsored noopener noreferrer" target="_blank"><span>See NextDNS: NextDNS</span><span>Partner</span></a></div>
+        <p class="disclosure"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      </aside>
+      <aside class="cta-band">
+        <h2>Turn this briefing into a weekly habit.</h2>
+        <p>Take the free 60-second readiness score, then join the 23-Point BreachStance Readiness Standard at a flat $23 USD / $23 CAD / €23 EUR per month.</p>
+        <div class="share-row">
+          <a class="btn primary" href="/#score">Take the 60-second score</a>
+          <a class="btn outline" href="/#pricing">Join — $23/mo</a>
+        </div>
+      </aside>
+      <section class="faq-block"><h2>Questions people ask</h2><details><summary>Does HTTPS mean a website is trustworthy?</summary><p>HTTPS means the connection is encrypted in transit. It does not prove the site is honest. Check the domain, and do not enter passwords on a look-alike page.</p></details><details><summary>Is a password-protected zip file the same as hardware encryption?</summary><p>No. A hardware-encrypted drive is built to keep data unreadable without the key or PIN. A simple archive password is weaker and easier to mishandle.</p></details></section>
+      <section class="sources-block"><h2>Sources</h2><ul><li><a href="https://csrc.nist.gov/glossary/term/encryption" target="_blank" rel="noopener noreferrer">NIST CSRC glossary: encryption</a></li><li><a href="https://csrc.nist.gov/glossary/term/plaintext" target="_blank" rel="noopener noreferrer">NIST CSRC glossary: plaintext</a></li><li><a href="https://csrc.nist.gov/glossary/term/ciphertext" target="_blank" rel="noopener noreferrer">NIST CSRC glossary: ciphertext</a></li><li><a href="https://www.cisa.gov/audiences/individuals-and-families/use-strong-passwords" target="_blank" rel="noopener noreferrer">CISA: Use strong passwords</a></li></ul><p class="disclaimer">Figures are taken from the cited public reports. Complaint totals reflect what victims reported, not every incident that occurred.</p></section>
+      <p class="disclosure" style="margin-top:28px"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7C20.9 50.1 12.5 42.4 12.5 31.3V16.2L32 8.5Z" fill="#1e40af"/><path d="M32 8.5 12.5 16.2v15.1c0 11.1 8.4 18.8 19.5 22.7V8.5Z" fill="#ffffff"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7V8.5Z" fill="#dbe7fb"/><path d="M32 14.6 44.8 19.6v10.6c0 7.1-5.4 12.2-12.8 14.8-7.4-2.6-12.8-7.7-12.8-14.8V19.6L32 14.6Z" fill="#0f2442"/><path d="M32 19.2v20.4" stroke="#ffffff" stroke-width="2.4"/><path d="M22.4 28.8h19.2" stroke="#93c5fd" stroke-width="2.4"/><path d="M32 25.6 35.4 28.8 32 32 28.6 28.8Z" fill="#93c5fd"/></svg></span>Breach<span>Stance</span></a>
+      <p>Be ready before the breach.</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#tracker">Incidents</a>
+        <a href="/blog/">Briefings</a>
+        <a href="/shop/">Tools Shop</a>
+        <a href="/#score">Readiness Score</a>
+        <a href="https://samchuckrisk.com" target="_blank" rel="noopener noreferrer">SamChuck Risk</a>
+      </div>
+      <p class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      <span>Hands-on readiness tools · 23-Point Readiness Standard</span>
+    </div>
+  </footer>
+  <script src="/affiliate-config.js"></script>
+  <script src="/site.js"></script>
+</body>
+</html>

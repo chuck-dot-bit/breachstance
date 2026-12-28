@@ -23,7 +23,9 @@ window.BREACHSTANCE_INCIDENTS = [
       { label: "FBI IC3 advisory, May 2025", href: "https://www.ic3.gov/PSA/2025/PSA250515" },
       { label: "FBI update, December 2025", href: "https://www.fbi.gov/investigate/cyber/alerts/2025/senior-us-officials-continue-to-be-impersonated-in-malicious-messaging-campaign" },
       { label: "CCCS and CAFC joint advisory, June 2025", href: "https://antifraudcentre.ca/news-nouvelles/2025/2025-06-23-eng.htm" }
-    ]
+    ],
+    briefing: "/blog/ai-voice-cloning-bank-impersonation-scams/",
+    shop: "/shop/#yubikey-5-nfc"
   },
   {
     id: "vishing-voice-cloning",
@@ -43,7 +45,9 @@ window.BREACHSTANCE_INCIDENTS = [
     ],
     sources: [
       { label: "Canadian Centre for Cyber Security: What is vishing?", href: "https://www.cyber.gc.ca/en/what-voice-phishing-vishing-itsap00102" }
-    ]
+    ],
+    briefing: "/blog/ai-voice-cloning-bank-impersonation-scams/",
+    shop: "/shop/#1password"
   },
   {
     id: "business-email-compromise",
@@ -64,7 +68,9 @@ window.BREACHSTANCE_INCIDENTS = [
     sources: [
       { label: "FBI IC3: Business Email Compromise", href: "https://www.ic3.gov/CrimeInfo/BEC" },
       { label: "FBI IC3 PSA: Business Email Compromise", href: "https://www.ic3.gov/PSA/2024/PSA240911" }
-    ]
+    ],
+    briefing: "/blog/smb-invoice-bec-fraud-defence/",
+    shop: "/shop/#yubikey-5c-nfc"
   },
   {
     id: "change-healthcare-2024",
@@ -84,7 +90,9 @@ window.BREACHSTANCE_INCIDENTS = [
     ],
     sources: [
       { label: "HHS OCR: Change Healthcare cybersecurity incident FAQ", href: "https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html" }
-    ]
+    ],
+    briefing: "/blog/what-is-encryption/",
+    shop: "/shop/#ironkey"
   },
   {
     id: "us-treasury-beyondtrust-2024",
@@ -104,7 +112,9 @@ window.BREACHSTANCE_INCIDENTS = [
     ],
     sources: [
       { label: "CISA update on the Treasury breach", href: "https://www.cisa.gov/news-events/news/cisa-update-treasury-breach" }
-    ]
+    ],
+    briefing: "/blog/what-is-a-hardware-security-key/",
+    shop: "/shop/#yubikey-5c-nfc"
   },
   {
     id: "nevada-state-attack-2025",
@@ -124,7 +134,9 @@ window.BREACHSTANCE_INCIDENTS = [
     ],
     sources: [
       { label: "CISA: support to the State of Nevada", href: "https://www.cisa.gov/news-events/news/cisa-and-partners-providing-real-time-incident-response-cyber-attack-state-nevada" }
-    ]
+    ],
+    briefing: "/blog/telecom-breach-playbook-rogers-sim-swap/",
+    shop: "/shop/#travel-router"
   },
   {
     id: "example-vendor-notice",
@@ -145,6 +157,8 @@ window.BREACHSTANCE_INCIDENTS = [
     sources: [
       { label: "CISA ransomware and incident guidance", href: "https://www.cisa.gov/stopransomware/ransomware-guide" },
       { label: "Report a cyber incident in Canada", href: "https://www.cyber.gc.ca/en/incident-management" }
-    ]
+    ],
+    briefing: "/blog/2fa-vs-mfa-adoption-stats/",
+    shop: "/shop/"
   }
 ];

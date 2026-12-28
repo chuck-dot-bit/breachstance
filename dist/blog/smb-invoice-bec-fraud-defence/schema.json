@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Small Business Invoice & Email Compromise Fraud: How One Hijacked Inbox Turns Into a Five-Figure Wire Loss",
+      "description": "How business email compromise turns a hijacked inbox into a fake invoice or wire change, with FBI IC3 figures and a practical defence for small organisations.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "url": "https://breachstance.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://breachstance.com/icon.svg"
+        }
+      },
+      "mainEntityOfPage": "https://breachstance.com/blog/smb-invoice-bec-fraud-defence/",
+      "image": "https://breachstance.com/og.png",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What should we do if a wire already went out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The FBI IC3 advises contacting the originating financial institution immediately to request a recall or reversal, then filing a complaint at ic3.gov. Speed matters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a matching display name enough to trust an invoice email?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. IC3 advises checking the full email address and using a secondary channel to verify changes in account information."
+          }
+        }
+      ]
+    }
+  ]
+}
