@@ -10,7 +10,7 @@ Cyber incident readiness, response and recovery for households and small organis
 
 The public site is a static, browser-local toolkit: incident tracker, 60-second readiness check, Spot the Scam challenge, team drill, Prepare / Respond / Recover playbook, curated tools shop, and briefings. Checklist completion and the readiness score are self-assessments, not a security rating. This is not monitoring, live incident response, or a guarantee of protection.
 
-Early access is a waitlist only. Planned pricing is the 23-Point BreachStance Readiness Standard at a flat 23 in the visitor's chosen currency: $23 USD / $23 CAD / €23 EUR per month. No payments or sensitive incident data are collected. Canonical site: https://breachstance.com
+The 23-Point BreachStance Readiness Standard is $23 USD / $23 CAD / €23 EUR per month. Checkout uses Stripe Managed Payments Payment Links stored in `dist/checkout-config.js`. Stripe is merchant of record for global tax, GST, and VAT. The site itself does not collect card numbers or sensitive incident data. Canonical site: https://breachstance.com
 
 Add or revise tracker cards in `dist/incidents.js`. Keep verified items tied to public advisories, and label any practice card as an example.
 

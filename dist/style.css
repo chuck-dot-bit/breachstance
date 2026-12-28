@@ -115,7 +115,7 @@ nav a:hover{color:var(--blue)}
 .text-button{background:transparent;color:var(--blue-deep);font-weight:800;padding:0;text-align:left;border-bottom:1px solid #1e40af44;margin-top:auto;line-height:1.6}
 .text-button:hover{border-bottom-color:var(--blue-deep)}
 .workspace-section{padding:70px 0;background:var(--slate);border-block:1px solid var(--line);scroll-margin-top:76px}
-@media(max-width:760px){.workspace-section,section[id],.waitlist{scroll-margin-top:118px}}
+@media(max-width:760px){.workspace-section,section[id],.waitlist,.checkout-note{scroll-margin-top:118px}}
 .workspace{position:relative;display:grid;grid-template-columns:245px 1fr;min-height:560px;border:1px solid #c9d6e6;border-radius:14px;overflow:hidden;background:white;box-shadow:0 13px 30px #0f244210}
 .confidential-watermark{position:absolute;inset:0;pointer-events:none;user-select:none;z-index:3;overflow:hidden}
 .confidential-watermark span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:clamp(28px,4.6vw,58px);font-weight:800;letter-spacing:.16em;color:#0f2442;opacity:.055;white-space:nowrap}
@@ -167,6 +167,19 @@ nav a:hover{color:var(--blue)}
 .price-card.featured{border:2px solid var(--blue);background:#f7faff}
 .price-tag{font-size:11px;color:var(--blue-deep);font-weight:820;letter-spacing:1px;margin-bottom:13px}
 .price-card .micro{font-size:12px;margin-top:12px}
+.checkout-trust{color:#3d4f66;text-align:center;width:100%}
+.checkout-note{margin:34px auto 0;max-width:850px;padding:26px;border:1px solid #c9d6e6;background:var(--slate);border-radius:13px}
+.checkout-note h3{font-size:28px;margin-bottom:8px}
+.checkout-note p{color:var(--muted)}
+.checkout-band{margin-top:28px}
+.checkout-band .share-row{display:flex;gap:10px;flex-wrap:wrap}
+.checkout-band .micro{margin-top:12px}
+.welcome-banner{background:#f7faff;border-bottom:1px solid #c9d6e6}
+.welcome-inner{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;padding-top:22px;padding-bottom:22px}
+.welcome-banner h2{font-size:clamp(24px,3vw,32px);margin:6px 0 8px}
+.welcome-banner p{color:var(--muted);max-width:760px}
+.welcome-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.welcome-dismiss{background:var(--ice);color:var(--ink);border:1px solid var(--line);border-radius:7px;min-width:40px;min-height:40px;font-size:24px;line-height:1;flex:none}
 .resource-strip{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid var(--line);padding-top:33px;margin-top:54px}
 .resource-strip h3{font-size:24px}
 .resource-strip p{margin-top:9px;color:var(--muted)}
@@ -179,7 +192,7 @@ footer{background:var(--navy);color:#d5e0ee;padding:30px 0}
 .footer-inner>span{font-size:13px}
 .footer-inner p{font-size:14px}
 .print-only,.print-certificate{display:none}
-section[id],.waitlist{scroll-margin-top:79px}
+section[id],.waitlist,.checkout-note{scroll-margin-top:79px}
 .tracker-toolbar{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
 .filter-row{display:flex;gap:8px}
 .filter-btn{background:var(--ice);color:#2c4260;border-radius:999px;padding:8px 13px;font-weight:700;font-size:14px}
@@ -292,7 +305,7 @@ section[id],.waitlist{scroll-margin-top:79px}
 }
 @media print{
   body{background:white;color:black}
-  .header,.hero,.trust,#tracker,#score,#challenge,#drill,#protocol,#pricing,footer,.side,.section-head,.safety,.modal,.skip{display:none!important}
+  .header,.hero,.trust,#tracker,#score,#challenge,#drill,#protocol,#pricing,footer,.side,.section-head,.safety,.modal,.skip,.welcome-banner{display:none!important}
   .workspace-section{padding:0;background:white;border:0}
   .workspace{display:block;box-shadow:none;border:0}
   .panel{display:none}
@@ -377,4 +390,7 @@ nav a[aria-current="page"]{color:var(--blue)}
   .page-hero{padding:36px 0 28px}
   .article-wrap p,.article-wrap li{font-size:16px}
   nav .nav-join{padding-top:4px}
+  .welcome-inner{flex-direction:column-reverse}
+  .welcome-actions{display:grid}
+  .checkout-band .share-row{display:grid}
 }

@@ -98,23 +98,8 @@ const drillSteps = [
   {title:"Restore and review", body:"Reconnect only after responders confirm a safe path and clean sources. Then hold a short after-action: what slowed you down, who owns each fix, and when you will practise again."}
 ];
 
-const prices = {
-  USD: {amount:"$23", label:"USD / month", alt:"Also $23 CAD · €23 EUR per month", line:"$23 USD per month"},
-  CAD: {amount:"$23", label:"CAD / month", alt:"Also $23 USD · €23 EUR per month", line:"$23 CAD per month"},
-  EUR: {amount:"€23", label:"EUR / month", alt:"Also $23 USD · $23 CAD per month", line:"€23 EUR per month"}
-};
-const PLAN_COPY="$23 USD / $23 CAD / €23 EUR per month";
-
-function detectCurrency(){
-  const lang=(navigator.language||"").toLowerCase();
-  const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");
-  if(lang.endsWith("-ca")||lang==="fr-ca"||/^(America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Whitehorse|Yellowknife|Iqaluit|Moncton|Goose_Bay|Glace_Bay|Blanc-Sablon|Dawson|Creston|Fort_Nelson|Cambridge_Bay|Rankin_Inlet|Resolute|Inuvik|Dawson_Creek))$/.test(tz))return "CAD";
-  if(/^(en-gb|en-ie|de|fr|es|it|nl|pt|pl|sv|da|fi|nb|nn|el|cs|hu|ro|sk|sl|hr|bg|lt|lv|et|mt|ga)/.test(lang)||/^Europe\//.test(tz))return "EUR";
-  return "USD";
-}
-let phase="prepare", incident="ransomware", memory={}, filter="all", scoreStep=0, scoreAnswers=[], challengeStep=0, challengeScore=0, challengeLocked=false, drillStep=0, currency=detectCurrency();
+let phase="prepare", incident="ransomware", memory={}, filter="all", scoreStep=0, scoreAnswers=[], challengeStep=0, challengeScore=0, challengeLocked=false, drillStep=0;
 try{memory=JSON.parse(localStorage.getItem("breachstance-checks-v1")||"{}")||{};if(typeof memory!=="object"||Array.isArray(memory))memory={}}catch(e){memory={}}
-try{const saved=localStorage.getItem("breachstance-currency-v1");if(saved&&prices[saved])currency=saved}catch(e){}
 
 const $=id=>document.getElementById(id);
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -343,52 +328,6 @@ function printCertificate(){
   document.body.classList.remove("print-certificate-mode");
 }
 
-function applyCurrency(code){
-  if(!prices[code])return;
-  currency=code;
-  try{localStorage.setItem("breachstance-currency-v1",code)}catch(e){}
-  const p=prices[code];
-  $("bizPrice").innerHTML=escape(p.amount)+'<span> '+escape(p.label)+'</span>';
-  $("bizPriceAlt").textContent=p.alt;
-  if($("waitPriceLine"))$("waitPriceLine").textContent=p.line+" · "+PLAN_COPY;
-  document.querySelectorAll("[data-currency]").forEach(btn=>{
-    const on=btn.dataset.currency===code;
-    btn.classList.toggle("is-on",on);
-    btn.setAttribute("aria-pressed",String(on));
-  });
-}
-
-function waitlistMessage(){
-  const name=($("waitName").value||"").trim();
-  const email=($("waitEmail").value||"").trim();
-  return "BreachStance 23-Point Readiness Standard early access request\nName/business: "+(name||"(not given)")+"\nEmail: "+email+"\nPreferred currency: "+currency+" ("+prices[currency].line+")\nPlan: "+PLAN_COPY+"\nSite: https://breachstance.com\nNo payment collected.";
-}
-
-function validEmail(value){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
-
-function setupWaitlist(){
-  try{
-    const saved=JSON.parse(localStorage.getItem("breachstance-waitlist-v1")||"null");
-    if(saved&&saved.email){$("waitName").value=saved.name||"";$("waitEmail").value=saved.email;if(saved.currency&&prices[saved.currency])applyCurrency(saved.currency);showWaitConfirm(saved)}
-  }catch(e){}
-  $("waitSubmit").addEventListener("click",()=>{
-    const email=($("waitEmail").value||"").trim();
-    if(!validEmail(email)){$("waitEmail").focus();$("waitEmail").setCustomValidity("Enter a valid email");$("waitEmail").reportValidity();return}
-    $("waitEmail").setCustomValidity("");
-    const record={name:($("waitName").value||"").trim(),email,currency,savedAt:new Date().toISOString()};
-    try{localStorage.setItem("breachstance-waitlist-v1",JSON.stringify(record))}catch(e){}
-    showWaitConfirm(record);
-  });
-  $("waitCopy").addEventListener("click",async()=>{const ok=await copyText(waitlistMessage());$("waitCopy").textContent=ok?"Copied":"Copy failed"});
-}
-
-function showWaitConfirm(record){
-  $("waitConfirm").hidden=false;
-  const chosen=prices[record.currency]||prices[currency];
-  $("waitConfirmText").textContent="Thanks"+(record.name?", "+record.name:"")+". We saved "+record.email+" in this browser for the 23-Point Readiness Standard waitlist at "+chosen.line+" ("+PLAN_COPY+"). Copy the request or open your email app if you want a copy outside this device.";
-  $("waitMail").href="mailto:?subject="+encodeURIComponent("BreachStance early access")+"&body="+encodeURIComponent(waitlistMessage());
-}
-
 function handleHash(){
   const hash=location.hash||"";
   if(hash.startsWith("#check-"))openCheck(hash.slice(7),false);
@@ -401,7 +340,6 @@ document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click"
   document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("is-on",x===b));
   renderTracker();
 }));
-document.querySelectorAll("[data-currency]").forEach(b=>b.addEventListener("click",()=>applyCurrency(b.dataset.currency)));
 document.querySelectorAll("[data-close-modal]").forEach(el=>el.addEventListener("click",closeCheck));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("checkModal").hidden)closeCheck()});
 window.addEventListener("hashchange",handleHash);
@@ -414,8 +352,6 @@ $("printBtn").addEventListener("click",()=>{
   document.querySelector(".workspace").append(report);window.print();report.remove();
 });
 
-setupWaitlist();
-applyCurrency(currency);
 renderTracker();
 renderScore();
 renderChallenge();
