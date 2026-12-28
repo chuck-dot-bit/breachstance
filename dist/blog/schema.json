@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "BreachStance Briefings",
+  "url": "https://breachstance.com/blog/",
+  "description": "Incident briefings and evergreen cybersecurity guides from BreachStance.",
+  "hasPart": [
+    {
+      "@type": "Article",
+      "headline": "Telecom Breaches & SIM-Swap Defence (Rogers & North American Carrier Lessons): 5 Steps to Lock Down Your Number Today",
+      "url": "https://breachstance.com/blog/telecom-breach-playbook-rogers-sim-swap/"
+    },
+    {
+      "@type": "Article",
+      "headline": "AI Voice Cloning & Bank Impersonation Scams: The 2-Minute Verification Rule Every Family and Team Needs",
+      "url": "https://breachstance.com/blog/ai-voice-cloning-bank-impersonation-scams/"
+    },
+    {
+      "@type": "Article",
+      "headline": "Small Business Invoice & Email Compromise Fraud: How One Hijacked Inbox Turns Into a Five-Figure Wire Loss",
+      "url": "https://breachstance.com/blog/smb-invoice-bec-fraud-defence/"
+    },
+    {
+      "@type": "Article",
+      "headline": "What Is Encryption? A Plain-English Guide to End-to-End, At-Rest, and In-Transit Protection",
+      "url": "https://breachstance.com/blog/what-is-encryption/"
+    },
+    {
+      "@type": "Article",
+      "headline": "2FA vs. MFA: How Many People Actually Use It — and Why SMS Codes Are No Longer Enough",
+      "url": "https://breachstance.com/blog/2fa-vs-mfa-adoption-stats/"
+    },
+    {
+      "@type": "Article",
+      "headline": "What Is a VPN & When Do You Actually Need One (Plus Why a Travel Router Beats Hotel Wi-Fi)?",
+      "url": "https://breachstance.com/blog/what-is-a-vpn-and-travel-router/"
+    },
+    {
+      "@type": "Article",
+      "headline": "What Is a Hardware Security Key? Why FIDO2 and Passkeys Stop Phishing Cold",
+      "url": "https://breachstance.com/blog/what-is-a-hardware-security-key/"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A plain-English telecom playbook: what the July 2022 Rogers outage taught Canadian households and SMBs, plus five steps to reduce SIM-swap and port-out risk.">
+  <title>Telecom Breaches and SIM-Swap Defence: Rogers and Carrier Lessons | BreachStance</title>
+  <link rel="canonical" href="https://breachstance.com/blog/telecom-breach-playbook-rogers-sim-swap/">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BreachStance">
+  <meta property="og:title" content="Telecom Breaches and SIM-Swap Defence: Rogers and Carrier Lessons | BreachStance">
+  <meta property="og:description" content="A plain-English telecom playbook: what the July 2022 Rogers outage taught Canadian households and SMBs, plus five steps to reduce SIM-swap and port-out risk.">
+  <meta property="og:url" content="https://breachstance.com/blog/telecom-breach-playbook-rogers-sim-swap/">
+  <meta property="og:image" content="https://breachstance.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BreachStance — Be ready before the breach.">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Telecom Breaches and SIM-Swap Defence: Rogers and Carrier Lessons | BreachStance">
+  <meta name="twitter:description" content="A plain-English telecom playbook: what the July 2022 Rogers outage taught Canadian households and SMBs, plus five steps to reduce SIM-swap and port-out risk.">
+  <meta name="twitter:image" content="https://breachstance.com/og.png">
+  <script type="application/ld+json" src="/blog/telecom-breach-playbook-rogers-sim-swap/schema.json"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="header">
+    <div class="nav wrap">
+      <a class="brand" href="/">
+        <span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f2442"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7C20.9 50.1 12.5 42.4 12.5 31.3V16.2L32 8.5Z" fill="#1e40af"/><path d="M32 8.5 12.5 16.2v15.1c0 11.1 8.4 18.8 19.5 22.7V8.5Z" fill="#1d4ed8"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7V8.5Z" fill="#2563eb"/><path d="M32 14.6 44.8 19.6v10.6c0 7.1-5.4 12.2-12.8 14.8-7.4-2.6-12.8-7.7-12.8-14.8V19.6L32 14.6Z" fill="#ffffff"/><path d="M32 19.2v20.4" stroke="#0f2442" stroke-width="2.4"/><path d="M22.4 28.8h19.2" stroke="#1d4ed8" stroke-width="2.4"/><path d="M32 25.6 35.4 28.8 32 32 28.6 28.8Z" fill="#1d4ed8"/></svg></span>Breach<span>Stance</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#tracker">Incidents</a>
+        <a href="/blog/">Briefings</a>
+        <a href="/shop/">Tools Shop</a>
+        <a href="/#score">Readiness Score</a>
+        <a class="nav-join" href="/#pricing">Join — $23/mo</a>
+      </nav>
+      <a class="btn urgent small" href="/#workspace">I think I've been attacked</a>
+    </div>
+  </header>
+  <main id="content" class="inner-main article-shell">
+    <article class="wrap article-wrap">
+      <div class="article-meta">
+        <span class="tag">Incident briefing</span>
+        <span>4 min read</span>
+        <span>28 December 2026</span>
+      </div>
+      <h1>Telecom Breaches & SIM-Swap Defence (Rogers & North American Carrier Lessons): 5 Steps to Lock Down Your Number Today</h1>
+      <p class="disclosure"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      <aside class="takeaway">
+        <div class="confidential-watermark" aria-hidden="true"><span>CONFIDENTIAL · BRIEFING</span></div>
+        <div class="kicker">KEY TAKEAWAY</div>
+        <p>The FBI IC3 2024 report recorded 982 SIM-swap complaints and $25,983,946 in reported losses. A carrier PIN and phishing-resistant MFA close two of the easiest paths.</p>
+        <div class="share-row">
+          <a class="btn outline small" href="https://twitter.com/intent/tweet?text=SIM-swap%20defence%3A%20lock%20the%20number%2C%20then%20stop%20relying%20on%20SMS%20codes.%20BreachStance%20briefing.&url=https%3A//breachstance.com/blog/telecom-breach-playbook-rogers-sim-swap/" target="_blank" rel="noopener noreferrer">Share on X</a>
+          <a class="btn outline small" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//breachstance.com/blog/telecom-breach-playbook-rogers-sim-swap/" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+        </div>
+      </aside>
+      
+      <p>Your mobile number is no longer just a way to reach you. Banks, email providers, and payroll tools still send one-time codes by text. If a criminal moves that number to a device they control, those codes move with it. Separately, a carrier outage can take payments and emergency calling down even when nobody stole a password. Households and small organisations in Canada and the United States need a plan for both.</p>
+      <h2>What the Rogers outage actually was</h2>
+      <p>On 8 July 2022, Rogers Communications suffered a major IP-core outage. The CRTC published an independent assessment by Xona Partners. That report states the outage ran from 4:58 EDT on 8 July 2022 to 7:00 EDT on 9 July 2022, and that more than 12 million customers lost wireless and wireline services. Services affected included mobile, home phone, internet, business connectivity, and 9-1-1 calling. Interac e-Transfer and electronic payments were among the critical services named.</p>
+      <p>The same assessment attributes the failure to a configuration error: staff removed an Access Control List policy filter from distribution routers during an upgrade, routing data flooded the core routers, and those routers crashed. This briefing does not recast that outage as a confirmed cyber breach. The useful lesson is continuity. If one carrier or one shared core can interrupt payments and phones, a household or small business needs an offline contact path and a second way to approve money movement.</p>
+      <h2>What SIM-swap and port-out fraud are</h2>
+      <p>The FCC describes SIM swapping as hijacking a mobile number so the criminal receives calls and texts, including two-factor codes. Port-out fraud is a related path: a criminal gathers personal details and tries to convince a carrier to move the number to another provider. The FBI Internet Crime Complaint Center’s 2024 Internet Crime Report recorded 982 SIM-swap complaints and $25,983,946 in reported losses. Those figures cover complaints filed with IC3, not every case in North America.</p>
+      <h2>Five steps to lock down your number today</h2>
+      <ol>
+        <li><strong>Ask your carrier for an account PIN or port-out lock.</strong> The FCC advises customers to add a PIN or password so a caller cannot change the account with personal details alone.</li>
+        <li><strong>Move important accounts off SMS codes where you can.</strong> Prefer an authenticator app, passkey, or hardware security key for email, banking, and admin accounts. CISA describes FIDO/WebAuthn as the widely available phishing-resistant option, and notes that SIM-swap attacks are not applicable to that gold-standard method.</li>
+        <li><strong>Turn on alerts for bank and email changes.</strong> A login, password reset, or new payee notice is often the first warning after a number is stolen.</li>
+        <li><strong>Keep a second contact path.</strong> After the Rogers outage, many people could not call, text, or pay. Write down bank, carrier, and IT numbers on paper, and agree how family or staff will reach each other if the main mobile network fails.</li>
+        <li><strong>If the phone suddenly goes dark, act in minutes.</strong> The FCC says to contact the phone company, contact banks, and file a police report. In Canada, also report fraud to the Canadian Anti-Fraud Centre. Do not use a phone number supplied in a surprise text about the outage.</li>
+      </ol>
+      <h2>What small organisations should add</h2>
+      <p>If staff approve payments or reset customer accounts, do not treat a text message as proof of identity. Require a known-number callback. Keep a spare admin sign-in method that does not depend on one person’s mobile number. Review who can request a SIM change on company phones. These are operational habits, not a guarantee that a carrier or a criminal will never succeed.</p>
+      <p>For advisory research on growing defences alongside the business, see <a href="https://samchuckrisk.com/cybersecurity" target="_blank" rel="noopener noreferrer">SamChuck Risk’s cybersecurity guide</a>.</p>
+
+      <aside class="gear-block">
+        <h2>Gear That Stops This</h2>
+        <p>These are practical tools related to this briefing. Amazon buttons open the US store. We do not list Amazon prices here.</p>
+        <div class="gear-list"><a href="/shop/#yubikey-5c-nfc"><span>YubiKey 5C NFC</span><span>View in shop</span></a><a href="https://www.amazon.com/s?k=YubiKey%205C%20NFC&tag=breachstance-20" data-amazon="YubiKey 5C NFC" rel="sponsored noopener noreferrer" target="_blank"><span>Check current price on Amazon: YubiKey 5C NFC</span><span>Amazon US</span></a><a href="/shop/#faraday"><span>Faraday phone and key-fob pouch</span><span>View in shop</span></a><a href="https://www.amazon.com/s?k=Faraday%20pouch%20phone%20key%20fob&tag=breachstance-20" data-amazon="Faraday pouch phone key fob" rel="sponsored noopener noreferrer" target="_blank"><span>Check current price on Amazon: Faraday phone and key-fob pouch</span><span>Amazon US</span></a><a href="/shop/#1password"><span>1Password</span><span>View in shop</span></a><a href="https://1password.com/?utm_source=REPLACE_WITH_1PASSWORD_AFFILIATE_ID" data-partner="onePassword" rel="sponsored noopener noreferrer" target="_blank"><span>See current plans: 1Password</span><span>Partner</span></a></div>
+        <p class="disclosure"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      </aside>
+      <aside class="cta-band">
+        <h2>Turn this briefing into a weekly habit.</h2>
+        <p>Take the free 60-second readiness score, then join the 23-Point BreachStance Readiness Standard at a flat $23 USD / $23 CAD / €23 EUR per month.</p>
+        <div class="share-row">
+          <a class="btn primary" href="/#score">Take the 60-second score</a>
+          <a class="btn outline" href="/#pricing">Join — $23/mo</a>
+        </div>
+      </aside>
+      <section class="faq-block"><h2>Questions people ask</h2><details><summary>Was the July 2022 Rogers outage a cyber breach?</summary><p>The CRTC-commissioned Xona Partners assessment attributed the 8 July 2022 Rogers outage to a core-network configuration error during an upgrade, not to a published ransomware or SIM-swap breach. It is still a telecom resilience lesson: when the carrier fails, payments, internet, and 9-1-1 can fail with it.</p></details><details><summary>What is the first sign of a SIM swap?</summary><p>The FCC says loss of service on a device — the phone going dark or only allowing 911 calls — is typically the first sign of a SIM swap or port-out scam.</p></details></section>
+      <section class="sources-block"><h2>Sources</h2><ul><li><a href="https://crtc.gc.ca/eng/publications/reports/xonarp2023.htm" target="_blank" rel="noopener noreferrer">CRTC: Assessment of Rogers networks after the 8 July 2022 outage</a></li><li><a href="https://crtc.gc.ca/eng/publications/reports/xona2024.htm" target="_blank" rel="noopener noreferrer">CRTC executive summary of the Rogers outage assessment</a></li><li><a href="https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf" target="_blank" rel="noopener noreferrer">FBI IC3 2024 Internet Crime Report</a></li><li><a href="https://www.fcc.gov/consumers/scam-alert/port-out-fraud-targets-your-private-accounts" target="_blank" rel="noopener noreferrer">FCC: Port-out fraud targets your private accounts</a></li><li><a href="https://www.fcc.gov/sites/default/files/sim_swap_tip_card.pdf" target="_blank" rel="noopener noreferrer">FCC SIM swapping tip card</a></li></ul><p class="disclaimer">Figures are taken from the cited public reports. Complaint totals reflect what victims reported, not every incident that occurred.</p></section>
+      <p class="disclosure" style="margin-top:28px"><strong>Affiliate disclosure.</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7C20.9 50.1 12.5 42.4 12.5 31.3V16.2L32 8.5Z" fill="#1e40af"/><path d="M32 8.5 12.5 16.2v15.1c0 11.1 8.4 18.8 19.5 22.7V8.5Z" fill="#ffffff"/><path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7V8.5Z" fill="#dbe7fb"/><path d="M32 14.6 44.8 19.6v10.6c0 7.1-5.4 12.2-12.8 14.8-7.4-2.6-12.8-7.7-12.8-14.8V19.6L32 14.6Z" fill="#0f2442"/><path d="M32 19.2v20.4" stroke="#ffffff" stroke-width="2.4"/><path d="M22.4 28.8h19.2" stroke="#93c5fd" stroke-width="2.4"/><path d="M32 25.6 35.4 28.8 32 32 28.6 28.8Z" fill="#93c5fd"/></svg></span>Breach<span>Stance</span></a>
+      <p>Be ready before the breach.</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#tracker">Incidents</a>
+        <a href="/blog/">Briefings</a>
+        <a href="/shop/">Tools Shop</a>
+        <a href="/#score">Readiness Score</a>
+        <a href="https://samchuckrisk.com" target="_blank" rel="noopener noreferrer">SamChuck Risk</a>
+      </div>
+      <p class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links to security tools we recommend; if you purchase through them, BreachStance may earn a commission at no extra cost to you.</p>
+      <span>Hands-on readiness tools · 23-Point Readiness Standard</span>
+    </div>
+  </footer>
+  <script src="/affiliate-config.js"></script>
+  <script src="/site.js"></script>
+</body>
+</html>

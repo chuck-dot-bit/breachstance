@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "AI Voice Cloning & Bank Impersonation Scams: The 2-Minute Verification Rule Every Family and Team Needs",
+      "description": "How AI voice cloning and bank impersonation calls work, what Canadian and US authorities advise, and a 2-minute verification rule for families and teams.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "url": "https://breachstance.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://breachstance.com/icon.svg"
+        }
+      },
+      "mainEntityOfPage": "https://breachstance.com/blog/ai-voice-cloning-bank-impersonation-scams/",
+      "image": "https://breachstance.com/og.png",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I trust caller ID if it shows my bank?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The Canadian Centre for Cyber Security explains that vishing can spoof caller ID so a call appears to come from a legitimate company. Hang up and use a number from your card, statement, or the official app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a family safe word for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A safe word or call-back code lets you test an urgent request without relying on a cloned voice. If the caller cannot complete the agreed check, treat the call as unverified."
+          }
+        }
+      ]
+    }
+  ]
+}

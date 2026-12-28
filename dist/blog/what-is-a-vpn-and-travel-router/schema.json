@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "What Is a VPN & When Do You Actually Need One (Plus Why a Travel Router Beats Hotel Wi-Fi)?",
+      "description": "What a VPN does and does not do, when households and small teams actually need one, and why a travel router can be safer than joining hotel Wi-Fi directly.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "url": "https://breachstance.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://breachstance.com/icon.svg"
+        }
+      },
+      "mainEntityOfPage": "https://breachstance.com/blog/what-is-a-vpn-and-travel-router/",
+      "image": "https://breachstance.com/og.png",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a VPN at home?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not for ordinary home browsing on a network you control, if devices are updated and accounts use MFA. A VPN is more useful on networks you do not control, or when your organisation requires one for remote access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a VPN hide me from every website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The VPN service can see traffic that exits its network, and the sites you sign in to still know the account you use. Read the provider’s logging policy."
+          }
+        }
+      ]
+    }
+  ]
+}

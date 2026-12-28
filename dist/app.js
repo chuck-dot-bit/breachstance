@@ -99,11 +99,11 @@ const drillSteps = [
 ];
 
 const prices = {
-  USD: {amount:"$19", label:"USD / month", alt:"Also $19 CAD · €19 EUR per month", line:"$19 USD per month"},
-  CAD: {amount:"$19", label:"CAD / month", alt:"Also $19 USD · €19 EUR per month", line:"$19 CAD per month"},
-  EUR: {amount:"€19", label:"EUR / month", alt:"Also $19 USD · $19 CAD per month", line:"€19 EUR per month"}
+  USD: {amount:"$23", label:"USD / month", alt:"Also $23 CAD · €23 EUR per month", line:"$23 USD per month"},
+  CAD: {amount:"$23", label:"CAD / month", alt:"Also $23 USD · €23 EUR per month", line:"$23 CAD per month"},
+  EUR: {amount:"€23", label:"EUR / month", alt:"Also $23 USD · $23 CAD per month", line:"€23 EUR per month"}
 };
-const PLAN_COPY="$19 USD / $19 CAD / €19 EUR per month";
+const PLAN_COPY="$23 USD / $23 CAD / €23 EUR per month";
 
 function detectCurrency(){
   const lang=(navigator.language||"").toLowerCase();
@@ -166,7 +166,12 @@ function renderTracker(){
   const grid=$("incidentGrid");
   const list=incidents().filter(item=>filter==="all"||item.status===filter);
   if(!list.length){grid.innerHTML='<p class="disclaimer">No tracker cards match this filter.</p>';return}
-  grid.innerHTML=list.map(item=>'<article class="incident-card'+(item.status==="example"?' example':'')+'"><div class="confidential-watermark" aria-hidden="true"><span>CONFIDENTIAL · BRIEFING</span></div><div class="meta-row"><span class="tag'+(item.status==="example"?' example':'')+'">'+(item.status==="example"?'Example / template':'Verified public advisory')+'</span><span class="tag kind">'+escape(item.kind)+'</span></div><p class="micro dark">'+escape(item.dateLabel)+' · '+escape(item.region)+'</p><h3>'+escape(item.title)+'</h3><p>'+escape(item.summary)+'</p><div class="card-actions"><button class="btn primary small" type="button" data-check="'+escape(item.id)+'">Open 2-Minute Check</button><button class="btn outline small" type="button" data-share="'+escape(item.id)+'">Copy share link</button></div></article>').join("");
+  grid.innerHTML=list.map(item=>{
+    const extra=[];
+    if(item.briefing)extra.push('<a href="'+escape(item.briefing)+'">Read the briefing</a>');
+    if(item.shop)extra.push('<a href="'+escape(item.shop)+'">See related tools</a>');
+    return '<article class="incident-card'+(item.status==="example"?' example':'')+'"><div class="confidential-watermark" aria-hidden="true"><span>CONFIDENTIAL · BRIEFING</span></div><div class="meta-row"><span class="tag'+(item.status==="example"?' example':'')+'">'+(item.status==="example"?'Example / template':'Verified public advisory')+'</span><span class="tag kind">'+escape(item.kind)+'</span></div><p class="micro dark">'+escape(item.dateLabel)+' · '+escape(item.region)+'</p><h3>'+escape(item.title)+'</h3><p>'+escape(item.summary)+'</p>'+(extra.length?'<div class="card-links">'+extra.join("")+'</div>':'')+'<div class="card-actions"><button class="btn primary small" type="button" data-check="'+escape(item.id)+'">Open 2-Minute Check</button><button class="btn outline small" type="button" data-share="'+escape(item.id)+'">Copy share link</button></div></article>';
+  }).join("");
   grid.querySelectorAll("[data-check]").forEach(btn=>btn.addEventListener("click",()=>openCheck(btn.dataset.check,true)));
   grid.querySelectorAll("[data-share]").forEach(btn=>btn.addEventListener("click",async()=>{
     const ok=await copyText(siteUrl()+"#check-"+btn.dataset.share);
@@ -356,7 +361,7 @@ function applyCurrency(code){
 function waitlistMessage(){
   const name=($("waitName").value||"").trim();
   const email=($("waitEmail").value||"").trim();
-  return "BreachStance Business early access request\nName/business: "+(name||"(not given)")+"\nEmail: "+email+"\nPreferred currency: "+currency+" ("+prices[currency].line+")\nPlan: "+PLAN_COPY+"\nSite: https://breachstance.com\nNo payment collected.";
+  return "BreachStance 23-Point Readiness Standard early access request\nName/business: "+(name||"(not given)")+"\nEmail: "+email+"\nPreferred currency: "+currency+" ("+prices[currency].line+")\nPlan: "+PLAN_COPY+"\nSite: https://breachstance.com\nNo payment collected.";
 }
 
 function validEmail(value){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
@@ -380,20 +385,8 @@ function setupWaitlist(){
 function showWaitConfirm(record){
   $("waitConfirm").hidden=false;
   const chosen=prices[record.currency]||prices[currency];
-  $("waitConfirmText").textContent="Thanks"+(record.name?", "+record.name:"")+". We saved "+record.email+" in this browser for the Business waitlist at "+chosen.line+" ("+PLAN_COPY+"). Copy the request or open your email app if you want a copy outside this device.";
+  $("waitConfirmText").textContent="Thanks"+(record.name?", "+record.name:"")+". We saved "+record.email+" in this browser for the 23-Point Readiness Standard waitlist at "+chosen.line+" ("+PLAN_COPY+"). Copy the request or open your email app if you want a copy outside this device.";
   $("waitMail").href="mailto:?subject="+encodeURIComponent("BreachStance early access")+"&body="+encodeURIComponent(waitlistMessage());
-}
-
-function setupNav(){
-  const toggle=$("navToggle"),nav=$("siteNav");
-  toggle.addEventListener("click",()=>{
-    const open=nav.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded",String(open));
-    toggle.textContent=open?"Close":"Menu";
-  });
-  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-    nav.classList.remove("is-open");toggle.setAttribute("aria-expanded","false");toggle.textContent="Menu";
-  }));
 }
 
 function handleHash(){
@@ -421,7 +414,6 @@ $("printBtn").addEventListener("click",()=>{
   document.querySelector(".workspace").append(report);window.print();report.remove();
 });
 
-setupNav();
 setupWaitlist();
 applyCurrency(currency);
 renderTracker();

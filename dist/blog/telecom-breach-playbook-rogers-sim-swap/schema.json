@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Telecom Breaches & SIM-Swap Defence (Rogers & North American Carrier Lessons): 5 Steps to Lock Down Your Number Today",
+      "description": "A plain-English telecom playbook: what the July 2022 Rogers outage taught Canadian households and SMBs, plus five steps to reduce SIM-swap and port-out risk.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "url": "https://breachstance.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BreachStance",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://breachstance.com/icon.svg"
+        }
+      },
+      "mainEntityOfPage": "https://breachstance.com/blog/telecom-breach-playbook-rogers-sim-swap/",
+      "image": "https://breachstance.com/og.png",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was the July 2022 Rogers outage a cyber breach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The CRTC-commissioned Xona Partners assessment attributed the 8 July 2022 Rogers outage to a core-network configuration error during an upgrade, not to a published ransomware or SIM-swap breach. It is still a telecom resilience lesson: when the carrier fails, payments, internet, and 9-1-1 can fail with it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the first sign of a SIM swap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The FCC says loss of service on a device — the phone going dark or only allowing 911 calls — is typically the first sign of a SIM swap or port-out scam."
+          }
+        }
+      ]
+    }
+  ]
+}
