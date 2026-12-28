@@ -145,7 +145,7 @@ function render(){
   let panel=$("panel");
   if(phase==="respond"){
     let sc=scenarios[incident],n=count("respond-"+incident,sc.steps.length);
-    panel.innerHTML='<div class="panel-head"><div><h3>Response mode</h3><p>Use this as a decision-support checklist alongside your authorized incident response team.</p></div><span class="status">'+n+'/'+sc.steps.length+' done</span></div><div class="alert-box"><strong>Suspected active attack?</strong> Use a known-clean device or trusted phone to contact your security/IT responder first. If there is an immediate risk to people or essential safety systems, follow emergency procedures.</div><div class="incident-select"><label for="incident">What are you experiencing?</label><select id="incident">'+Object.entries(scenarios).map(([k,s])=>'<option value="'+k+'" '+(k===incident?'selected':'')+'>'+escape(s.name)+'</option>').join("")+'</select><p class="micro" style="color:#647384;margin:0">'+escape(sc.description)+'</p></div>'+tasks(sc.steps,"respond-"+incident);
+    panel.innerHTML='<div class="panel-head"><div><h3>Response mode</h3><p>Use this as a decision-support checklist alongside your authorized incident response team.</p></div><span class="status">'+n+'/'+sc.steps.length+' done</span></div><div class="alert-box"><strong>Suspected active attack?</strong> Use a known-clean device or trusted phone to contact your security/IT responder first. If there is an immediate risk to people or essential safety systems, follow emergency procedures.</div><div class="incident-select"><label for="incident">What are you experiencing?</label><select id="incident">'+Object.entries(scenarios).map(([k,s])=>'<option value="'+k+'" '+(k===incident?'selected':'')+'>'+escape(s.name)+'</option>').join("")+'</select><p class="micro" style="color:#3d4f66;margin:0">'+escape(sc.description)+'</p></div>'+tasks(sc.steps,"respond-"+incident);
     $("incident").addEventListener("change",e=>{incident=e.target.value;render();$("incident").focus()});
   }else{
     let list=items[phase],n=count(phase,list.length),pre=phase==="prepare";
@@ -166,7 +166,7 @@ function renderTracker(){
   const grid=$("incidentGrid");
   const list=incidents().filter(item=>filter==="all"||item.status===filter);
   if(!list.length){grid.innerHTML='<p class="disclaimer">No tracker cards match this filter.</p>';return}
-  grid.innerHTML=list.map(item=>'<article class="incident-card'+(item.status==="example"?' example':'')+'"><div class="meta-row"><span class="tag'+(item.status==="example"?' example':'')+'">'+(item.status==="example"?'Example / template':'Verified public advisory')+'</span><span class="tag kind">'+escape(item.kind)+'</span></div><p class="micro dark">'+escape(item.dateLabel)+' · '+escape(item.region)+'</p><h3>'+escape(item.title)+'</h3><p>'+escape(item.summary)+'</p><div class="card-actions"><button class="btn primary small" type="button" data-check="'+escape(item.id)+'">Open 2-Minute Check</button><button class="btn outline small" type="button" data-share="'+escape(item.id)+'">Copy share link</button></div></article>').join("");
+  grid.innerHTML=list.map(item=>'<article class="incident-card'+(item.status==="example"?' example':'')+'"><div class="confidential-watermark" aria-hidden="true"><span>CONFIDENTIAL · BRIEFING</span></div><div class="meta-row"><span class="tag'+(item.status==="example"?' example':'')+'">'+(item.status==="example"?'Example / template':'Verified public advisory')+'</span><span class="tag kind">'+escape(item.kind)+'</span></div><p class="micro dark">'+escape(item.dateLabel)+' · '+escape(item.region)+'</p><h3>'+escape(item.title)+'</h3><p>'+escape(item.summary)+'</p><div class="card-actions"><button class="btn primary small" type="button" data-check="'+escape(item.id)+'">Open 2-Minute Check</button><button class="btn outline small" type="button" data-share="'+escape(item.id)+'">Copy share link</button></div></article>').join("");
   grid.querySelectorAll("[data-check]").forEach(btn=>btn.addEventListener("click",()=>openCheck(btn.dataset.check,true)));
   grid.querySelectorAll("[data-share]").forEach(btn=>btn.addEventListener("click",async()=>{
     const ok=await copyText(siteUrl()+"#check-"+btn.dataset.share);
@@ -221,16 +221,61 @@ function renderScore(){
   $("retakeScore").addEventListener("click",()=>{scoreStep=0;scoreAnswers=[];renderScore()});
 }
 
+function drawMark(ctx,x,y,size){
+  const s=size/64;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(s,s);
+  ctx.fillStyle="#0f2442";
+  roundRect(ctx,0,0,64,64,14);
+  ctx.fill();
+  ctx.fillStyle="#1e40af";
+  ctx.beginPath();ctx.moveTo(32,8.5);ctx.lineTo(51.5,16.2);ctx.lineTo(51.5,31.3);ctx.bezierCurveTo(51.5,42.4,43.1,50.1,32,54);ctx.bezierCurveTo(20.9,50.1,12.5,42.4,12.5,31.3);ctx.lineTo(12.5,16.2);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#1d4ed8";
+  ctx.beginPath();ctx.moveTo(32,8.5);ctx.lineTo(12.5,16.2);ctx.lineTo(12.5,31.3);ctx.bezierCurveTo(12.5,42.4,20.9,50.1,32,54);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#2563eb";
+  ctx.beginPath();ctx.moveTo(32,8.5);ctx.lineTo(51.5,16.2);ctx.lineTo(51.5,31.3);ctx.bezierCurveTo(51.5,42.4,43.1,50.1,32,54);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#ffffff";
+  ctx.beginPath();ctx.moveTo(32,14.6);ctx.lineTo(44.8,19.6);ctx.lineTo(44.8,30.2);ctx.bezierCurveTo(44.8,37.3,39.4,42.4,32,45);ctx.bezierCurveTo(24.6,42.4,19.2,37.3,19.2,30.2);ctx.lineTo(19.2,19.6);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#0f2442";ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(32,19.2);ctx.lineTo(32,39.6);ctx.stroke();
+  ctx.strokeStyle="#1d4ed8";ctx.beginPath();ctx.moveTo(22.4,28.8);ctx.lineTo(41.6,28.8);ctx.stroke();
+  ctx.fillStyle="#1d4ed8";
+  ctx.beginPath();ctx.moveTo(32,25.6);ctx.lineTo(35.4,28.8);ctx.lineTo(32,32);ctx.lineTo(28.6,28.8);ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
 function downloadBadge(score,badge){
   const canvas=$("badgeCanvas"),ctx=canvas.getContext("2d");
-  ctx.fillStyle="#091421";ctx.fillRect(0,0,1200,630);
-  ctx.fillStyle="#a1f3b0";ctx.fillRect(0,0,18,630);
-  ctx.fillStyle="#a1f3b0";ctx.font="700 28px Inter, Segoe UI, sans-serif";ctx.fillText("BREACHSTANCE",72,90);
-  ctx.fillStyle="#ffffff";ctx.font="800 72px Inter, Segoe UI, sans-serif";ctx.fillText(badge,72,250);
-  ctx.fillStyle="#bfccd7";ctx.font="400 32px Inter, Segoe UI, sans-serif";
-  wrapText(ctx,"60-second business readiness self-assessment",72,320,1000,42);
-  ctx.fillStyle="#a1f3b0";ctx.font="700 28px Inter, Segoe UI, sans-serif";ctx.fillText(score>=6?"You've got this. Keep tightening the remaining gaps.":"A calm next step beats a perfect score.",72,430);
-  ctx.fillStyle="#91a6b4";ctx.font="400 22px Inter, Segoe UI, sans-serif";ctx.fillText("Not a formal security certification or rating  ·  breachstance.com",72,560);
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,1200,630);
+  ctx.fillStyle="#f4f7fb";ctx.fillRect(860,0,340,630);
+  ctx.fillStyle="#1d4ed8";ctx.fillRect(0,0,18,630);
+  ctx.save();
+  ctx.translate(600,315);ctx.rotate(-Math.PI/7);
+  ctx.fillStyle="rgba(15,36,66,0.05)";ctx.font="800 78px Inter, Segoe UI, sans-serif";ctx.textAlign="center";ctx.fillText("CONFIDENTIAL",0,0);
+  ctx.restore();
+  ctx.textAlign="left";
+  drawMark(ctx,72,52,58);
+  ctx.fillStyle="#0f2442";ctx.font="780 30px Inter, Segoe UI, sans-serif";ctx.fillText("Breach",146,90);
+  ctx.fillStyle="#1d4ed8";ctx.fillText("Stance",246,90);
+  ctx.fillStyle="#0f2442";ctx.font="800 68px Inter, Segoe UI, sans-serif";ctx.fillText(badge,72,250);
+  ctx.fillStyle="#3d4f66";ctx.font="400 30px Inter, Segoe UI, sans-serif";
+  wrapText(ctx,"60-second business readiness self-assessment",72,320,760,40);
+  ctx.fillStyle="#1d4ed8";ctx.font="700 26px Inter, Segoe UI, sans-serif";ctx.fillText(score>=6?"You've got this. Keep tightening the remaining gaps.":"A calm next step beats a perfect score.",72,430);
+  ctx.fillStyle="#4a5d73";ctx.font="400 22px Inter, Segoe UI, sans-serif";ctx.fillText("Not a formal security certification or rating  ·  breachstance.com",72,560);
+  ctx.fillStyle="#0f2442";ctx.font="800 18px Inter, Segoe UI, sans-serif";ctx.fillText("EXECUTIVE",910,250);
+  ctx.fillStyle="#1d4ed8";ctx.font="800 18px Inter, Segoe UI, sans-serif";ctx.fillText("READINESS",910,276);
+  ctx.fillStyle="#3d4f66";ctx.font="600 16px Inter, Segoe UI, sans-serif";ctx.fillText("Self-assessment",910,312);
+  ctx.fillText("dossier",910,334);
   const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download="breachstance-"+score+"-of-8.png";a.click();
 }
 
@@ -287,7 +332,7 @@ function printCertificate(){
   const date=$("certDate").value||new Date().toLocaleDateString("en-CA");
   const box=$("printCertificate");
   box.hidden=false;
-  box.innerHTML='<p class="kicker">BREACHSTANCE PRACTICE CERTIFICATE</p><h1>Ransomware Monday Morning</h1><p>This certifies that <strong>'+escape(team)+'</strong> completed the 10-minute BreachStance team practice drill on <strong>'+escape(date)+'</strong>.</p><p>The team talked through first actions, contacts, continuity, communications, and recovery. This certificate records rehearsal. It is not a security certification, audit, or guarantee of protection.</p><p>Be ready before the breach. You\'ve got this.</p>';
+  box.innerHTML='<div class="confidential-watermark" aria-hidden="true"><span>CONFIDENTIAL · BRIEFING</span></div><p class="kicker">BREACHSTANCE PRACTICE CERTIFICATE</p><h1>Ransomware Monday Morning</h1><p>This certifies that <strong>'+escape(team)+'</strong> completed the 10-minute BreachStance team practice drill on <strong>'+escape(date)+'</strong>.</p><p>The team talked through first actions, contacts, continuity, communications, and recovery. This certificate records rehearsal. It is not a security certification, audit, or guarantee of protection.</p><p>Be ready before the breach. You\'ve got this.</p>';
   document.body.classList.add("print-certificate-mode");
   window.print();
   document.body.classList.remove("print-certificate-mode");

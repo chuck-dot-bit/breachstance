@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0c1723"/><path d="M32 9 51 17v16c0 13-9 20-19 23-10-3-19-10-19-23V17Z" fill="none" stroke="#98f4b3" stroke-width="4"/><path d="m21 37 7-12 7 15 8-12" fill="none" stroke="#98f4b3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BreachStance">
+  <rect width="64" height="64" rx="14" fill="#0f2442"/>
+  <path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7C20.9 50.1 12.5 42.4 12.5 31.3V16.2L32 8.5Z" fill="#1e40af"/>
+  <path d="M32 8.5 12.5 16.2v15.1c0 11.1 8.4 18.8 19.5 22.7V8.5Z" fill="#1d4ed8"/>
+  <path d="M32 8.5 51.5 16.2v15.1c0 11.1-8.4 18.8-19.5 22.7V8.5Z" fill="#2563eb"/>
+  <path d="M32 14.6 44.8 19.6v10.6c0 7.1-5.4 12.2-12.8 14.8-7.4-2.6-12.8-7.7-12.8-14.8V19.6L32 14.6Z" fill="#ffffff"/>
+  <path d="M32 19.2v20.4" stroke="#0f2442" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M22.4 28.8h19.2" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M32 25.6 35.4 28.8 32 32 28.6 28.8Z" fill="#1d4ed8"/>
+</svg>
