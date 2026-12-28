@@ -99,19 +99,27 @@ const drillSteps = [
 ];
 
 const prices = {
-  USD: {amount:"$19", label:"USD / month", alt:"Also $26 CAD · €18 EUR per month"},
-  CAD: {amount:"$26", label:"CAD / month", alt:"Also $19 USD · €18 EUR per month"},
-  EUR: {amount:"€18", label:"EUR / month", alt:"Also $19 USD · $26 CAD per month"}
+  USD: {amount:"$19", label:"USD / month", alt:"Also $19 CAD · €19 EUR per month", line:"$19 USD per month"},
+  CAD: {amount:"$19", label:"CAD / month", alt:"Also $19 USD · €19 EUR per month", line:"$19 CAD per month"},
+  EUR: {amount:"€19", label:"EUR / month", alt:"Also $19 USD · $19 CAD per month", line:"€19 EUR per month"}
 };
+const PLAN_COPY="$19 USD / $19 CAD / €19 EUR per month";
 
-let phase="prepare", incident="ransomware", memory={}, filter="all", scoreStep=0, scoreAnswers=[], challengeStep=0, challengeScore=0, challengeLocked=false, drillStep=0, currency="USD";
+function detectCurrency(){
+  const lang=(navigator.language||"").toLowerCase();
+  const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");
+  if(lang.endsWith("-ca")||lang==="fr-ca"||/^(America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Whitehorse|Yellowknife|Iqaluit|Moncton|Goose_Bay|Glace_Bay|Blanc-Sablon|Dawson|Creston|Fort_Nelson|Cambridge_Bay|Rankin_Inlet|Resolute|Inuvik|Dawson_Creek))$/.test(tz))return "CAD";
+  if(/^(en-gb|en-ie|de|fr|es|it|nl|pt|pl|sv|da|fi|nb|nn|el|cs|hu|ro|sk|sl|hr|bg|lt|lv|et|mt|ga)/.test(lang)||/^Europe\//.test(tz))return "EUR";
+  return "USD";
+}
+let phase="prepare", incident="ransomware", memory={}, filter="all", scoreStep=0, scoreAnswers=[], challengeStep=0, challengeScore=0, challengeLocked=false, drillStep=0, currency=detectCurrency();
 try{memory=JSON.parse(localStorage.getItem("breachstance-checks-v1")||"{}")||{};if(typeof memory!=="object"||Array.isArray(memory))memory={}}catch(e){memory={}}
 try{const saved=localStorage.getItem("breachstance-currency-v1");if(saved&&prices[saved])currency=saved}catch(e){}
 
 const $=id=>document.getElementById(id);
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const count=(prefix,n)=>Array.from({length:n},(_,i)=>!!memory[prefix+":"+i]).filter(Boolean).length;
-const siteUrl=()=>location.origin+location.pathname;
+const siteUrl=()=>"https://breachstance.com/";
 function save(){try{localStorage.setItem("breachstance-checks-v1",JSON.stringify(memory));}catch(e){}}
 function sync(){const p=count("prepare",8),r=count("recover",6);$("heroProgress").textContent=p;$("heroBar").style.width=p/8*100+"%";$("prepareCount").textContent=p+"/8";$("recoverCount").textContent=r+"/6";}
 
@@ -222,7 +230,7 @@ function downloadBadge(score,badge){
   ctx.fillStyle="#bfccd7";ctx.font="400 32px Inter, Segoe UI, sans-serif";
   wrapText(ctx,"60-second business readiness self-assessment",72,320,1000,42);
   ctx.fillStyle="#a1f3b0";ctx.font="700 28px Inter, Segoe UI, sans-serif";ctx.fillText(score>=6?"You've got this. Keep tightening the remaining gaps.":"A calm next step beats a perfect score.",72,430);
-  ctx.fillStyle="#91a6b4";ctx.font="400 22px Inter, Segoe UI, sans-serif";ctx.fillText("Not a formal security certification or rating  ·  breachstance.pages.dev",72,560);
+  ctx.fillStyle="#91a6b4";ctx.font="400 22px Inter, Segoe UI, sans-serif";ctx.fillText("Not a formal security certification or rating  ·  breachstance.com",72,560);
   const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download="breachstance-"+score+"-of-8.png";a.click();
 }
 
@@ -292,6 +300,7 @@ function applyCurrency(code){
   const p=prices[code];
   $("bizPrice").innerHTML=escape(p.amount)+'<span> '+escape(p.label)+'</span>';
   $("bizPriceAlt").textContent=p.alt;
+  if($("waitPriceLine"))$("waitPriceLine").textContent=p.line+" · "+PLAN_COPY;
   document.querySelectorAll("[data-currency]").forEach(btn=>{
     const on=btn.dataset.currency===code;
     btn.classList.toggle("is-on",on);
@@ -302,7 +311,7 @@ function applyCurrency(code){
 function waitlistMessage(){
   const name=($("waitName").value||"").trim();
   const email=($("waitEmail").value||"").trim();
-  return "BreachStance Business early access request\nName/business: "+(name||"(not given)")+"\nEmail: "+email+"\nPreferred display currency: "+currency+"\nPlan: $19 USD / $26 CAD / €18 EUR per month\nNo payment collected.";
+  return "BreachStance Business early access request\nName/business: "+(name||"(not given)")+"\nEmail: "+email+"\nPreferred currency: "+currency+" ("+prices[currency].line+")\nPlan: "+PLAN_COPY+"\nSite: https://breachstance.com\nNo payment collected.";
 }
 
 function validEmail(value){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
@@ -310,7 +319,7 @@ function validEmail(value){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
 function setupWaitlist(){
   try{
     const saved=JSON.parse(localStorage.getItem("breachstance-waitlist-v1")||"null");
-    if(saved&&saved.email){$("waitName").value=saved.name||"";$("waitEmail").value=saved.email;showWaitConfirm(saved)}
+    if(saved&&saved.email){$("waitName").value=saved.name||"";$("waitEmail").value=saved.email;if(saved.currency&&prices[saved.currency])applyCurrency(saved.currency);showWaitConfirm(saved)}
   }catch(e){}
   $("waitSubmit").addEventListener("click",()=>{
     const email=($("waitEmail").value||"").trim();
@@ -325,7 +334,8 @@ function setupWaitlist(){
 
 function showWaitConfirm(record){
   $("waitConfirm").hidden=false;
-  $("waitConfirmText").textContent="Thanks"+(record.name?", "+record.name:"")+". We saved "+record.email+" in this browser for the Business waitlist at $19 USD / $26 CAD / €18 EUR per month. Copy the request or open your email app if you want a copy outside this device.";
+  const chosen=prices[record.currency]||prices[currency];
+  $("waitConfirmText").textContent="Thanks"+(record.name?", "+record.name:"")+". We saved "+record.email+" in this browser for the Business waitlist at "+chosen.line+" ("+PLAN_COPY+"). Copy the request or open your email app if you want a copy outside this device.";
   $("waitMail").href="mailto:?subject="+encodeURIComponent("BreachStance early access")+"&body="+encodeURIComponent(waitlistMessage());
 }
 

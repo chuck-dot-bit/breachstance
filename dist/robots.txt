@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://breachstance.pages.dev/sitemap.xml
+Sitemap: https://breachstance.com/sitemap.xml
