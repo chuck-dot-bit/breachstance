@@ -32,11 +32,11 @@
       <div>
         <div class="kicker">WELCOME</div>
         <h2>Welcome to the 23-Point BreachStance Readiness Standard.</h2>
-        <p>Stripe has emailed your receipt and subscription details. Start with a short check, a scam drill, or the tools and briefings.</p>
+        <p>Stripe has emailed your receipt and subscription details. Start with your organisation playbook, then add a weekly reminder so the 23-point review stays on the calendar.</p>
         <div class="welcome-actions">
-          <a class="btn primary small" href="#score" data-welcome-jump>60-Second Readiness Score</a>
-          <a class="btn outline small" href="#challenge" data-welcome-jump>Spot the Scam</a>
-          <a class="btn outline small" href="/blog/" data-welcome-jump>Tools &amp; Briefings</a>
+          <a class="btn primary small" href="#playbook" data-welcome-jump>Open My 23-Point Playbook</a>
+          <a class="btn outline small" href="#reminder" data-welcome-jump>Set a weekly reminder</a>
+          <a class="btn outline small" href="#score" data-welcome-jump>60-Second Readiness Score</a>
         </div>
       </div>
       <button class="welcome-dismiss" type="button" data-dismiss-welcome aria-label="Dismiss welcome message">×</button>
@@ -54,6 +54,7 @@
         <a href="/blog/">Briefings</a>
         <a href="/shop/">Tools Shop</a>
         <a href="#score">Readiness Score</a>
+        <a href="#playbook">Playbook</a>
         <a class="nav-join" href="#pricing">Join — $23/mo</a>
       </nav>
       <button class="btn urgent small" type="button" data-open="respond">I think I've been attacked</button>
@@ -255,6 +256,7 @@
         </div>
         <p>The free tools are ready now. Subscribe to BreachStance: 23 weekly checks and live breach defences for households and SMBs, priced at a flat 23 in your currency — $23 USD / $23 CAD / €23 EUR per month.</p>
       </div>
+      <p class="standard-playbook-link"><a class="inline-link" href="#playbook">Open My 23-Point Playbook</a> to track status, owners, notes, and review dates on this device. <a class="inline-link" href="#reminder">Set a weekly reminder</a>.</p>
       <ol class="standard-grid">
         <li>1. Name an incident lead and backup</li>
         <li>2. Keep an offline contact sheet</li>
@@ -307,10 +309,11 @@
           <p>Households and SMBs. 23 weekly checks and live breach defences.</p>
           <ul>
             <li>The 23-Point BreachStance Readiness Standard</li>
-            <li>Weekly readiness reminders</li>
+            <li>Weekly readiness reminders you add to your calendar</li>
             <li>Updated incident briefings, protocols, and drills</li>
             <li>Organisation-specific playbook and version history</li>
           </ul>
+          <p class="price-card-links"><a class="inline-link" href="#playbook">Open the organisation playbook</a> · <a class="inline-link" href="#reminder">Weekly reminder</a></p>
           <a class="btn primary" id="checkoutCta" data-checkout data-checkout-label href="https://buy.stripe.com/9B68wPcS8aa00LHcDWaR200" rel="noopener noreferrer">Subscribe — $23 USD/mo</a>
           <p class="micro checkout-trust">Global taxes handled automatically by Stripe · Cancel anytime.</p>
         </article>
@@ -336,6 +339,113 @@
         </div>
       </div>
     </section>
+
+    <section id="playbook" class="section alt playbook-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">MY 23-POINT PLAYBOOK</div>
+            <h2>Track the standard for your organisation.</h2>
+          </div>
+          <p>Record status, owners, notes, and next-review dates for each of the 23 points. Save versions, compare changes, and keep a printed copy. This is a working record, not a security rating.</p>
+        </div>
+
+        <div class="playbook-shell">
+          <div class="playbook-progress" id="playbookProgress">
+            <div class="playbook-progress-copy">
+              <div>
+                <div class="small-label">COMPLETION</div>
+                <p class="playbook-pct" id="playbookPct">0%</p>
+              </div>
+              <p class="playbook-pct-detail" id="playbookPctDetail">0 of 23 points marked Done</p>
+            </div>
+            <div class="track" role="progressbar" aria-labelledby="playbookPct" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="playbookBarWrap"><i id="playbookBar"></i></div>
+          </div>
+
+          <div class="playbook-meta owner-grid">
+            <div>
+              <label for="playbookOrg">Organisation name</label>
+              <input id="playbookOrg" maxlength="80" autocomplete="organization" placeholder="North Shore Dental">
+            </div>
+            <div>
+              <label for="playbookLead">Incident lead</label>
+              <input id="playbookLead" maxlength="80" autocomplete="name" placeholder="Name of the incident lead">
+            </div>
+            <div>
+              <label for="playbookBackup">Incident lead backup</label>
+              <input id="playbookBackup" maxlength="80" placeholder="Name of the backup">
+            </div>
+          </div>
+
+          <div class="playbook-toolbar" role="group" aria-label="Playbook actions">
+            <button class="btn primary small" type="button" id="playbookSaveVersion">Save version</button>
+            <button class="btn outline small" type="button" id="playbookExport">Export JSON</button>
+            <button class="btn outline small" type="button" id="playbookImportBtn">Import JSON</button>
+            <input class="visually-hidden" id="playbookImport" type="file" accept="application/json,.json" tabindex="-1" aria-label="Import playbook JSON file">
+            <button class="btn outline small" type="button" id="playbookPrint">Print / PDF</button>
+          </div>
+          <p class="playbook-status" id="playbookStatus" role="status" aria-live="polite"></p>
+
+          <div class="playbook-version-save" id="playbookVersionSave" hidden>
+            <label for="playbookVersionLabel">Version label (optional)</label>
+            <div class="playbook-version-save-row">
+              <input id="playbookVersionLabel" maxlength="60" placeholder="After quarterly review">
+              <button class="btn primary small" type="button" id="playbookConfirmVersion">Save snapshot</button>
+              <button class="btn outline small" type="button" id="playbookCancelVersion">Cancel</button>
+            </div>
+          </div>
+
+          <div class="playbook-points" id="playbookPoints"></div>
+
+          <section class="playbook-versions" aria-labelledby="playbookVersionsTitle">
+            <h3 id="playbookVersionsTitle">Version history</h3>
+            <p class="micro dark">Snapshots stay in this browser. View, restore, compare with the current playbook, or delete a version.</p>
+            <div id="playbookVersionList"></div>
+            <div id="playbookVersionPanel" hidden></div>
+          </section>
+        </div>
+
+        <div class="safety" id="playbookSafety"><strong>Important:</strong> Do not enter passwords or incident evidence. Playbook data stays on this device. BreachStance does not detect attacks, monitor systems, provide live incident response, replace IT or legal support, or guarantee protection.</div>
+      </div>
+    </section>
+
+    <section id="reminder" class="section wrap reminder-section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">WEEKLY READINESS REMINDER</div>
+          <h2>Put the 23-point review on your calendar.</h2>
+        </div>
+        <p>Choose a day and time. Download a weekly calendar file, or add the same event to Google Calendar or Outlook. BreachStance does not send email or text reminders.</p>
+      </div>
+      <div class="tool-card reminder-card">
+        <div class="owner-grid reminder-fields">
+          <div>
+            <label for="reminderDay">Day of the week</label>
+            <select id="reminderDay">
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+              <option value="0">Sunday</option>
+            </select>
+          </div>
+          <div>
+            <label for="reminderTime">Time</label>
+            <input id="reminderTime" type="time" value="09:00">
+          </div>
+        </div>
+        <p class="micro dark" id="reminderPreview">Weekly on Monday at 09:00. Event title: BreachStance weekly 23-point review.</p>
+        <div class="share-row reminder-actions">
+          <button class="btn primary" type="button" id="reminderDownload">Download .ics file</button>
+          <a class="btn outline" id="reminderGoogle" href="https://calendar.google.com/calendar/render" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+          <a class="btn outline" id="reminderOutlook" href="https://outlook.live.com/calendar/0/deeplink/compose" target="_blank" rel="noopener noreferrer">Add to Outlook</a>
+        </div>
+        <p class="disclaimer">The calendar event links back to <a class="inline-link" href="https://breachstance.com/#playbook">https://breachstance.com/#playbook</a>. Keep using a trusted device if you later review incident details offline.</p>
+        <p class="playbook-status" id="reminderStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -348,6 +458,7 @@
         <a href="/blog/">Briefings</a>
         <a href="/shop/">Tools Shop</a>
         <a href="#score">Readiness Score</a>
+        <a href="#playbook">Playbook</a>
         <a href="https://samchuckrisk.com" target="_blank" rel="noopener noreferrer">SamChuck Risk</a>
       </div>
       <span>Hands-on readiness tools · 23-Point Readiness Standard</span>
@@ -364,6 +475,7 @@
   </div>
 
   <div class="print-certificate" id="printCertificate" hidden></div>
+  <div class="print-org-playbook" id="playbookPrint" hidden></div>
 
   <script src="/affiliate-config.js"></script>
   <script src="/checkout-config.js"></script>
@@ -371,5 +483,6 @@
   <script src="/site.js"></script>
   <script src="/incidents.js"></script>
   <script src="/app.js"></script>
+  <script src="/playbook.js"></script>
 </body>
 </html>
