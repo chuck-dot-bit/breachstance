@@ -382,7 +382,7 @@ nav a[aria-current="page"]{color:var(--blue)}
 .privacy-promise{margin-top:16px;max-width:570px;color:#3d4f66;font-size:15px;line-height:1.6}
 .privacy-promise a,.legal-wrap a,.checkout-note .privacy-promise a{color:var(--blue-deep);text-decoration:underline;text-underline-offset:3px;font-weight:650}
 .legal-meta{margin-top:16px;color:#3d4f66;font-size:14px;font-weight:650}
-.legal-wrap{padding:42px 0 72px}
+.legal-wrap{padding-top:42px;padding-bottom:72px}
 .legal-wrap h2{scroll-margin-top:96px}
 .checkout-note .privacy-promise{max-width:none;margin-top:12px}
 .incident-card .card-links{display:flex;gap:12px;flex-wrap:wrap}
