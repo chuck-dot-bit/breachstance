@@ -347,6 +347,12 @@ nav a[aria-current="page"]{color:var(--blue)}
 .tool-shop-card p,.blog-card p,.starter-item p{color:var(--muted);font-size:15px}
 .tool-shop-card .btn,.starter-item .btn{margin-top:auto;width:fit-content}
 .shop-note{font-size:13px;color:#3d4f66}
+.shop-brand{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--blue-deep)}
+.shop-catalog{display:grid;gap:28px;margin-top:8px}
+.shop-category h2{font-size:28px;margin-bottom:14px}
+.shop-category[hidden]{display:none}
+.shop-anchor{display:block;height:0;overflow:hidden}
+.shop-catalog .shop-grid{grid-template-columns:repeat(3,1fr);margin-top:0}
 .category-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .blog-card .meta-row{margin-bottom:2px}
 .article-shell{padding:42px 0 72px}
@@ -395,10 +401,10 @@ nav a[aria-current="page"]{color:var(--blue)}
 .incident-card .card-links a{color:var(--blue-deep);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .inner-main{min-height:60vh}
 @media(max-width:980px){
-  .starter-grid,.blog-grid,.shop-grid,.standard-grid{grid-template-columns:1fr 1fr}
+  .starter-grid,.blog-grid,.shop-grid,.standard-grid,.shop-catalog .shop-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  .starter-grid,.blog-grid,.shop-grid,.standard-grid{grid-template-columns:1fr}
+  .starter-grid,.blog-grid,.shop-grid,.standard-grid,.shop-catalog .shop-grid{grid-template-columns:1fr}
   .page-hero{padding:36px 0 28px}
   .article-wrap p,.article-wrap li{font-size:16px}
   nav .nav-join{padding-top:4px}
